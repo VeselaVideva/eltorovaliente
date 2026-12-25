@@ -1,4 +1,3 @@
-import React from 'react';
 import './App.css';
 import { HeaderMiddle } from "./components/Layout/Header";
 import { Footer } from "./components/Layout/Footer";

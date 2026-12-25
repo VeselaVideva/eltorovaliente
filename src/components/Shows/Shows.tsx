@@ -1,4 +1,3 @@
-import React from "react";
 import { Timeline, Text, Container, Space, Anchor, SimpleGrid, ThemeIcon, Accordion } from '@mantine/core';
 import { IconTrophy } from '@tabler/icons-react';
 

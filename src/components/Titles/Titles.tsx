@@ -1,4 +1,3 @@
-import React from "react";
 import { Text, Container, SimpleGrid, Anchor } from '@mantine/core';
 import { titlesData } from "./titlesData";
 import { TitleCard } from "./TitleCard";

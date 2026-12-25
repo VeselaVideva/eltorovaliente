@@ -1,4 +1,3 @@
-import React from 'react';
 import { Carousel } from '@mantine/carousel';
 import { Container, Image } from "@mantine/core";
 

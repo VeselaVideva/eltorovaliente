@@ -1,4 +1,3 @@
-import React from "react";
 import { ThemeIcon, Text, Image, Group } from "@mantine/core";
 
 interface TitleCardProps {

@@ -1,10 +1,10 @@
-import React from "react";
+import { Fragment, type FC, type ReactNode } from "react";
 import { ThemeIcon, Text } from "@mantine/core";
 
 interface HealthCardProps {
-    icon: React.FC<any>;
+    icon: FC<any>;
     color: string;
-    title: React.ReactNode;
+    title: ReactNode;
     description: string[];
 }
 
@@ -18,7 +18,7 @@ export function HealthCard({ icon: Icon, color, title, description }: HealthCard
                 {title}
             </Text>
             <Text size="sm" color="dimmed" sx={{ lineHeight: 1.6 }}>
-                {description.map((d: any) => <><span>{d}</span><br/></>)}
+                {description.map((d: any, i: number) => <Fragment key={i}><span>{d}</span><br/></Fragment>)}
             </Text>
         </div>
     );

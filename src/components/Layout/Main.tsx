@@ -1,4 +1,3 @@
-import React from "react";
 import { Amstaff } from "./Amstaff";
 import { HeroSlider } from "../Hero/HeroSlider";
 import { Pedigree } from "../Pedigree/Pedigree";

@@ -1,4 +1,3 @@
-import React from 'react';
 import { createStyles, Container, Group, ActionIcon, rem, useMantineColorScheme, Text } from '@mantine/core';
 import { IconDna, IconBrandInstagram, IconBrandTiktok, IconChevronUp, IconMail } from '@tabler/icons-react';
 

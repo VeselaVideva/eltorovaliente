@@ -9,12 +9,13 @@ Personal website of [KARBALLIDO STAFFS EL TORO VALIENTE](https://www.pedigreedat
 
 ### Tech Stack
 
-- react 18.2.0
-- typescript 4.9.5
-- @mantine/core 6.0.16
-- @mantine/hooks 6.0.16
-- @mantine/carousel 6.0.19
-- @tabler/icons-react 2.26.0
+- react 18.3.1
+- typescript 5.9.3
+- vite 8.4.6
+- @mantine/core 6.0.22
+- @mantine/hooks 6.0.22
+- @mantine/carousel 6.0.22
+- @tabler/icons-react 2.47.0
 - embla-carousel-react 7.1.0
 - hosting - [https://superhosting.bg/](https://superhosting.bg/)
 
