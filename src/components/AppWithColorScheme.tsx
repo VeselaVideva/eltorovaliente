@@ -1,5 +1,7 @@
-import { MantineProvider, ColorSchemeProvider, ColorScheme } from '@mantine/core';
+import type { ColorScheme } from '@mantine/core';
+import { ColorSchemeProvider,MantineProvider } from '@mantine/core';
 import { useLocalStorage } from '@mantine/hooks';
+
 import App from "../App";
 
 export function AppWithColorScheme() {

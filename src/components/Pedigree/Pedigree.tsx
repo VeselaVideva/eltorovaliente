@@ -1,17 +1,17 @@
+import type { CSSObject } from '@mantine/core';
 import {
-    SimpleGrid,
-    Skeleton,
-    Container,
-    Stack,
-    useMantineTheme,
-    px,
-    Text,
-    createStyles,
-    Space,
     Anchor,
     Box,
+    Container,
+    createStyles,
     MediaQuery,
-    CSSObject
+    px,
+    SimpleGrid,
+    Skeleton,
+    Space,
+    Stack,
+    Text,
+    useMantineTheme,
 } from '@mantine/core';
 
 const useStyles = createStyles((theme) => ({

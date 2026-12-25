@@ -1,4 +1,4 @@
-import { IconPaw, IconDna, IconDental, IconReportMedical, IconBone, IconEyeCheck, IconPalette, IconHeartbeat } from '@tabler/icons-react';
+import { IconBone, IconDental, IconDna, IconEyeCheck, IconHeartbeat,IconPalette, IconPaw, IconReportMedical } from '@tabler/icons-react';
 
 export const healthData = [
     {

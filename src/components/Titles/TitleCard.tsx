@@ -1,11 +1,6 @@
-import { ThemeIcon, Text, Image, Group } from "@mantine/core";
+import { Group,Image, Text, ThemeIcon } from "@mantine/core";
 
-interface TitleCardProps {
-    flag: string;
-    title: string;
-    number: string;
-    finished: boolean;
-}
+import type { TitleCardProps } from "../../types";
 
 export function TitleCard({ flag, title, number, finished }: TitleCardProps) {
     return (

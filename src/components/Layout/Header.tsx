@@ -1,7 +1,9 @@
-import { useState } from 'react';
-import { createStyles, Header, Group, Container, Burger, rem, Text } from '@mantine/core';
+import { Burger, Container, createStyles, Group, Header, Menu, rem, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { Link, useLocation } from 'react-router';
+
 import { ThemeToggle } from "./utils/ThemeSwitch";
+import type { HeaderLink, HeaderMiddleProps } from "../../types";
 
 const useStyles = createStyles((theme) => ({
     inner: {
@@ -16,7 +18,8 @@ const useStyles = createStyles((theme) => ({
     },
 
     links: {
-        width: rem(290),
+        flex: 1,
+        marginRight: theme.spacing.md,
 
         [theme.fn.smallerThan('sm')]: {
             display: 'none',
@@ -24,17 +27,18 @@ const useStyles = createStyles((theme) => ({
     },
 
     social: {
-        width: rem(290),
+        flex: 1,
+        gap: theme.spacing.xl,
 
         [theme.fn.smallerThan('sm')]: {
-            width: 'auto',
+            flex: 'none',
+            gap: theme.spacing.xs,
             marginLeft: 'auto',
         },
     },
 
-    burger: {
-        marginRight: theme.spacing.md,
-
+    // Section links are in the header itself on larger screens
+    mobileOnly: {
         [theme.fn.largerThan('sm')]: {
             display: 'none',
         },
@@ -63,45 +67,53 @@ const useStyles = createStyles((theme) => ({
     },
 }));
 
-interface HeaderMiddleProps {
-    links: { link: string, label: string }[];
-}
-
-export function HeaderMiddle({ links }: HeaderMiddleProps) {
-    const [opened, { toggle }] = useDisclosure(false);
-    const [active, setActive] = useState('');
+export function HeaderMiddle({ links, menuLinks }: HeaderMiddleProps) {
+    const [opened, { open, close }] = useDisclosure(false);
+    const { pathname, hash } = useLocation();
+    const page = pathname.replace(/(.)\/$/, '$1');
+    const isActive = (link: string) => link === page || link === page + hash;
     const { classes, cx } = useStyles();
 
-    const goToAnchor = (link: string) => {
-        window.location.href = link;
-    };
-
     const items = links.map((link) => (
-        <a
+        <Link
             key={link.label}
-            href={link.link}
-            className={cx(classes.link, { [classes.linkActive]: active === link.link })}
-            onClick={(event) => {
-                event.preventDefault();
-                setActive(link.link);
-                goToAnchor(link.link);
-            }}
+            to={link.link}
+            className={cx(classes.link, { [classes.linkActive]: isActive(link.link) })}
         >
             { link.label }
-        </a>
+        </Link>
     ));
+
+    const menuItem = ({ link, label }: HeaderLink, className?: string) => (
+        <Menu.Item
+            key={label}
+            component={Link}
+            to={link}
+            className={cx(className, { [classes.linkActive]: isActive(link) })}
+        >
+            { label }
+        </Menu.Item>
+    );
 
     return (
         <Header height={56} mb={120}>
             <Container className={classes.inner} size="xl">
-                <Burger opened={opened} onClick={toggle} size="sm" className={classes.burger} />
-                <Group className={classes.links} spacing={5}>
+                <Group className={classes.links} spacing={5} noWrap>
                     { items }
                 </Group>
                 <Text fz="xl" align="center" className="logo-title">
                     EL TORO VALIENTE
                 </Text>
-                <Group spacing={0} className={classes.social} position="right" noWrap>
+                <Group className={classes.social} position="right" noWrap>
+                    <Menu opened={opened} onOpen={open} onClose={close} width={200} position="bottom-end">
+                        <Menu.Target>
+                            <Burger opened={opened} size="sm" aria-label="Menu" />
+                        </Menu.Target>
+                        <Menu.Dropdown>
+                            { links.map((link) => menuItem(link, classes.mobileOnly)) }
+                            { menuLinks.map((link) => menuItem(link)) }
+                        </Menu.Dropdown>
+                    </Menu>
                     <ThemeToggle />
                 </Group>
             </Container>

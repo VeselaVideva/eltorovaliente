@@ -1,4 +1,4 @@
-import { Timeline, Text, Container, Space, Anchor, SimpleGrid, ThemeIcon, Accordion } from '@mantine/core';
+import { Accordion,Anchor, Container, SimpleGrid, Space, Text, ThemeIcon, Timeline } from '@mantine/core';
 import { IconTrophy } from '@tabler/icons-react';
 
 export function Shows() {

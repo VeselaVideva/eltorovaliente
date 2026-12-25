@@ -1,6 +1,7 @@
-import { Text, Container, SimpleGrid, Anchor } from '@mantine/core';
-import { titlesData } from "./titlesData";
+import { Anchor,Container, SimpleGrid, Text } from '@mantine/core';
+
 import { TitleCard } from "./TitleCard";
+import { titlesData } from "./titlesData";
 
 export function Titles() {
     const titles = titlesData.map((title, index) => < TitleCard {...title} key={index}/>);

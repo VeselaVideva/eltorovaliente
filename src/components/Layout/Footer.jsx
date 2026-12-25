@@ -1,5 +1,5 @@
-import { createStyles, Container, Group, ActionIcon, rem, useMantineColorScheme, Text } from '@mantine/core';
-import { IconDna, IconBrandInstagram, IconBrandTiktok, IconChevronUp, IconMail } from '@tabler/icons-react';
+import { ActionIcon, Container, createStyles, Group, rem, Text,useMantineColorScheme } from '@mantine/core';
+import { IconBrandInstagram, IconBrandTiktok, IconChevronUp, IconDna, IconMail } from '@tabler/icons-react';
 
 const useStyles = createStyles((theme) => ({
     footer: {

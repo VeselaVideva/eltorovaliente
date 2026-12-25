@@ -12,6 +12,7 @@ Personal website of [KARBALLIDO STAFFS EL TORO VALIENTE](https://www.pedigreedat
 - react 18.3.1
 - typescript 5.9.3
 - vite 8.4.6
+- react-router 7.18.8
 - @mantine/core 6.0.22
 - @mantine/hooks 6.0.22
 - @mantine/carousel 6.0.22

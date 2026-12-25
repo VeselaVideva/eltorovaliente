@@ -1,6 +1,7 @@
-import { Text, Container, SimpleGrid, Anchor } from '@mantine/core';
-import { healthData } from "./healthData";
+import { Anchor,Container, SimpleGrid, Text } from '@mantine/core';
+
 import { HealthCard } from "./HealthCard";
+import { healthData } from "./healthData";
 
 export function Health() {
     const cards = healthData.map((card, index) => <HealthCard {...card} key={index}/>);
