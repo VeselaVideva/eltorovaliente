@@ -17,10 +17,10 @@ export const healthData = [
     },
     {
         icon: IconBone,
-        color: 'gray',
+        color: 'green',
         title: 'Hip Dysplasia - HD',
         description:
-            ['Result: pending testing...', 'OFA: pending registration...'],
+            ['Result: HD B/B', 'OFA: pending registration...'],
     },
     {
         icon: IconBone,
@@ -98,6 +98,13 @@ export const healthData = [
         title: 'Progressive Retinal Atrophy',
         description:
             ['Autosomal recessive', 'PRA-crd1 Clear, PRA-crd2 Clear, PRA-prcd Clear', 'OFA: STA-PRA6/29M-PI'],
+    },
+    {
+        icon: IconReportMedical,
+        color: 'green',
+        title: 'Robinow-like-syndrome (DVL2, Screw tail)',
+        description:
+            ['Autosomal recessive', 'DVL2 Clear (wt/wt)', 'OFA: pending registration...'],
     },
     {
         icon: IconReportMedical,
