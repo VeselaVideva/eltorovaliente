@@ -12,6 +12,7 @@ const SOURCES = [
   { label: "Coats and Colors: Irish spotting", href: "https://coatsandcolors.com/irish-spotting/" },
   { label: "Coats and Colors: S locus, white spotting and piebald", href: "https://coatsandcolors.com/s-locus-white-spotting-piebald/" },
   { label: "PLOS ONE (2014): study of white spotting and the MITF gene in dogs", href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0104363" },
+  { label: "PLOS ONE (2019): color gene frequencies in dog breeds, with up to 297 AmStaffs", href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0223995" },
   { label: "AKC breed standard (PDF)", href: "https://images.akc.org/pdf/breeds/standards/AmericanStaffordshireTerrier.pdf" },
   { label: "UC Davis Veterinary Genetics Laboratory: Dog coat color", href: "https://vgl.ucdavis.edu/resources/dog-coat-color" },
   { label: "Eurovetgene: A locus", href: "https://www.eurovetgene.com/a-locus-4" },

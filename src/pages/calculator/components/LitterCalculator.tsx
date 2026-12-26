@@ -130,6 +130,12 @@ export function LitterCalculator() {
   const bothMarked = sire.white === "some" && dam.white === "some";
   const piebaldTested = [sire, dam].every(p => isExactResult("S", p.dna.S));
 
+  // Two red parents can have black or brindle puppies only through a parent that is e/e, or when both carry recessive black (a)
+  const redParents = [sire, dam].every(p => lookOfColor(p.color)?.pattern === "sable");
+  const bothCarryBlack = [sire, dam].every(p => p.dna.A?.endsWith("/a"));
+  const darkFromRed = redParents && !bothCarryBlack && !!litter && "colors" in litter
+    && litter.colors.some(c => c.p >= MIN_SHOWN && (c.pattern === "solid" || c.pattern === "brindle"));
+
   const setBoth = (father: Parent, mother: Parent) => {
     setSire(father);
     setDam(mother);
@@ -156,7 +162,7 @@ export function LitterCalculator() {
         {litter && "colors" in litter && <>
           {estimated && (
             <Text size="sm" color="dimmed">
-              These percentages are estimates. Genes that are not fully known are filled in using assumed frequencies.
+              These percentages are estimates. Genes that are not fully known are filled in with how common they are in AmStaffs: measured in a 2019 study where possible, assumed for D and for the split between black and brindle.
             </Text>
           )}
           <List listStyleType="none" spacing="xs" styles={{ item: { whiteSpace: "normal" }, itemWrapper: { display: "block" } }}>
@@ -189,6 +195,11 @@ export function LitterCalculator() {
             <Text size="sm" color="dimmed">
               These genes do not show how red a puppy will be, so each red, fawn or brindle puppy can be either red or fawn. They also do not show how dark a brindle will be.
             </Text>
+          )}
+          {darkFromRed && (
+            <Alert title="Black or brindle puppies from two red or fawn parents?">
+              This is possible only when one parent, not both, is recessive red (e/e), which is rare. Such a dog can hide a black or brindle gene. If both parents are e/e, all puppies are red or fawn. To rule out black and brindle, both parents need an E result without e/e, or both need the K result kʸ/kʸ.
+            </Alert>
           )}
           {bothMarked && (
             <Alert color="orange" title="Both parents have Irish-type (“Boston”) markings">

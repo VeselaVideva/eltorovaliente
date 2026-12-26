@@ -166,7 +166,7 @@ export const GENES: GeneInfo[] = [
       { symbol: "E", meaning: "normal, no mask" },
       { symbol: "e", meaning: "recessive red; needs two copies" },
     ],
-    inBreed: "Most AmStaffs carry the mask, but white on the head often covers it. El Toro Valiente is Eᵐ/E: his mask shows only around the left eye and on the left lip, where his face is red. Recessive red (e/e) is rare in the breed. The mask can also darken the ears, and sometimes the chest or back. It cannot be seen on black, blue or liver dogs, although it may appear for a while when they turn gray with age. A dog with a hidden mask can still pass it on. Some labs test e and Eᵐ separately and write Eˣ for “no mask allele”; E/E in one test and Eᵐ/Eˣ in the other together mean Eᵐ/E.",
+    inBreed: "Most AmStaffs carry the mask, but white on the head often covers it. El Toro Valiente is Eᵐ/E: his mask shows only around the left eye and on the left lip, where his face is red. Recessive red (e/e) is rare in the breed: in a study of 292 AmStaffs, only 4% of their E genes were e, and a dog needs two copies. The mask can also darken the ears, and sometimes the chest or back. It cannot be seen on black, blue or liver dogs, although it may appear for a while when they turn gray with age. A dog with a hidden mask can still pass it on. Some labs test e and Eᵐ separately and write Eˣ for “no mask allele”; E/E in one test and Eᵐ/Eˣ in the other together mean Eᵐ/E.",
     examples: [
       { label: "Fawn, no mask", coat: coat("black", "sable", { tone: "fawn" }) },
       { label: "Fawn, black mask", coat: coat("black", "sable", { tone: "fawn", mask: true }) },

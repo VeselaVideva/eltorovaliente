@@ -7,12 +7,16 @@ export const ALLELES: Record<Locus, string[]> = {
   B: ["B", "b"], D: ["D", "d"], S: ["S", "sᵖ"],
 };
 
-/** Recessive black (a) is kept very rare: Eurovetgene reports it only in herding breeds.
- *  ASSUMED allele frequencies, used only for genes without a DNA result.
- *  These are not measured AmStaff data. Replace them when you have better numbers. */
+/** Allele frequencies, used only for genes without an exact DNA result.
+ *  Measured in up to 297 AmStaffs: Dreger et al. 2019, PLOS ONE, table S2 ("AMST"),
+ *  https://doi.org/10.1371/journal.pone.0223995
+ *  ASSUMED, because the study does not give them:
+ *  - K: Kᴮ and kᵇʳ were measured together (0.42) and are split in half here
+ *  - D: not part of the study's color tables
+ *  - a: 0.00 in the study, but kept just above zero because it cannot be ruled out */
 const FREQ: Record<Locus, number[]> = {
-  K: [0.25, 0.25, 0.5], E: [0.4, 0.5, 0.1], A: [0.918, 0.081, 0.001],
-  B: [0.95, 0.05], D: [0.75, 0.25], S: [0.5, 0.5],
+  K: [0.21, 0.21, 0.58], E: [0.66, 0.30, 0.04], A: [0.809, 0.19, 0.001],
+  B: [0.67, 0.33], D: [0.75, 0.25], S: [0.72, 0.28],
 };
 
 export type Pair = [number, number];
