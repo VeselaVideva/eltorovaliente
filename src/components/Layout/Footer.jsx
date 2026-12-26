@@ -58,7 +58,7 @@ export function Footer() {
                     <ActionIcon title="Instagram" size="lg" component="a" href="https://www.instagram.com/vesela_5/" target="_blank">
                         <IconBrandInstagram size="1.25rem" stroke={1.5} />
                     </ActionIcon>
-                    <ActionIcon title="TikTok" size="lg" component="a" href="https://www.tiktok.com/@vesela.videva" target="_blank">
+                    <ActionIcon title="TikTok" size="lg" component="a" href="https://www.tiktok.com/@eltorovaliente" target="_blank">
                         <IconBrandTiktok size="1.25rem" stroke={1.5} />
                     </ActionIcon>
                     <ActionIcon title="Get in Touch" size="lg" component="a" href="mailto:vesela.videva@gmail.com" target="_blank">
