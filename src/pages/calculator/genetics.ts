@@ -7,16 +7,18 @@ export const ALLELES: Record<Locus, string[]> = {
   B: ["B", "b"], D: ["D", "d"], S: ["S", "sᵖ"],
 };
 
-/** Allele frequencies, used only for genes without an exact DNA result.
- *  Measured in up to 297 AmStaffs: Dreger et al. 2019, PLOS ONE, table S2 ("AMST"),
+/** Allele frequencies for show and pedigree dogs, used only for genes without an exact DNA result.
+ *  MEASURED in up to 297 AmStaffs: E, S and kʸ. Dreger et al. 2019, PLOS ONE, table S2 ("AMST"),
  *  https://doi.org/10.1371/journal.pone.0223995
- *  ASSUMED, because the study does not give them:
- *  - K: Kᴮ and kᵇʳ were measured together (0.42) and are split in half here
- *  - D: not part of the study's color tables
- *  - a: 0.00 in the study, but kept just above zero because it cannot be ruled out */
+ *  ESTIMATED from 15 years of experience with show dogs:
+ *  - Kᴮ and kᵇʳ: measured together in the study (0.42); split so that brindle is much more common than black
+ *  - aᵗ: tan points are rarely seen (0.19 in the study)
+ *  - b: brown noses are almost never seen (0.33 in the study, whose dogs were not only show dogs)
+ *  - d: 5 to 10% of show dogs are blue, which means 0.22 to 0.32 (not in the study's color tables)
+ *  a was not found in the study, but is kept just above zero because it cannot be ruled out. */
 const FREQ: Record<Locus, number[]> = {
-  K: [0.21, 0.21, 0.58], E: [0.66, 0.30, 0.04], A: [0.809, 0.19, 0.001],
-  B: [0.67, 0.33], D: [0.75, 0.25], S: [0.72, 0.28],
+  K: [0.07, 0.35, 0.58], E: [0.66, 0.30, 0.04], A: [0.899, 0.1, 0.001],
+  B: [0.97, 0.03], D: [0.75, 0.25], S: [0.72, 0.28],
 };
 
 export type Pair = [number, number];

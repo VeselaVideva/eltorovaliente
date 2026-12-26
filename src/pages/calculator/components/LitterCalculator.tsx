@@ -162,7 +162,7 @@ export function LitterCalculator() {
         {litter && "colors" in litter && <>
           {estimated && (
             <Text size="sm" color="dimmed">
-              These percentages are estimates. Genes that are not fully known are filled in with how common they are in AmStaffs: measured in a 2019 study where possible, assumed for D and for the split between black and brindle.
+              These percentages are estimates. Genes that are not fully known are filled in with how common they are in AmStaffs, based on a 2019 study and, for black, brindle, tan points, liver and blue, on experience with show dogs.
             </Text>
           )}
           <List listStyleType="none" spacing="xs" styles={{ item: { whiteSpace: "normal" }, itemWrapper: { display: "block" } }}>
