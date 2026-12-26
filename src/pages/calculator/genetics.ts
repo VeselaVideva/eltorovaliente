@@ -3,59 +3,110 @@ export type Locus = (typeof LOCI)[number];
 
 /** Alleles listed from most to least dominant. */
 export const ALLELES: Record<Locus, string[]> = {
-  K: ["KB", "kbr", "ky"], E: ["Em", "E", "e"], A: ["Ay", "at", "a"],
-  B: ["B", "b"], D: ["D", "d"], S: ["N", "S"],
+  K: ["Kᴮ", "kᵇʳ", "kʸ"], E: ["Eᵐ", "E", "e"], A: ["Aʸ", "aᵗ", "a"],
+  B: ["B", "b"], D: ["D", "d"], S: ["S", "sᵖ"],
 };
 
-/** ASSUMED allele frequencies, used only for genes without a DNA result.
+/** Recessive black (a) is kept very rare: Eurovetgene reports it only in herding breeds.
+ *  ASSUMED allele frequencies, used only for genes without a DNA result.
  *  These are not measured AmStaff data. Replace them when you have better numbers. */
 const FREQ: Record<Locus, number[]> = {
-  K: [0.25, 0.25, 0.5], E: [0.4, 0.5, 0.1], A: [0.9, 0.08, 0.02],
+  K: [0.25, 0.25, 0.5], E: [0.4, 0.5, 0.1], A: [0.918, 0.081, 0.001],
   B: [0.95, 0.05], D: [0.75, 0.25], S: [0.5, 0.5],
 };
 
-type Pair = [number, number];
-type Genotype = Record<Locus, Pair>;
-export type White = "little" | "some" | "mostly";
+export type Pair = [number, number];
+export type Genotype = Record<Locus, Pair>;
+/** "piebald" = sᵖ/sᵖ: colored patches on white, from a lot of color to almost none. */
+export type White = "little" | "some" | "piebald";
+export type Pigment = "black" | "blue" | "liver" | "lilac";
+export type Pattern = "solid" | "sable" | "brindle" | "tan" | "tanBrindle";
+
+/** Shade of the red pigment; "dark" = a brindle that shows more dark than red.
+ *  It has no single gene, so it never changes the odds. */
+export type Shade = "red" | "fawn" | "dark";
 
 export type Parent = {
   color: string;                 // "" = not known
+  shade?: Shade;                 // only for drawing and naming the dog
   mask: "" | "yes" | "no";
   white: "" | White;
   dna: Partial<Record<Locus, string>>; // missing = not tested
 };
 export const emptyParent = (): Parent => ({ color: "", mask: "", white: "", dna: {} });
 
-const pairs = (l: Locus): Pair[] =>
+export const pairs = (l: Locus): Pair[] =>
   ALLELES[l].flatMap((_, i) => ALLELES[l].slice(i).map((_, j): Pair => [i, i + j]));
 
-/** DNA result options. The K test reports only K (dominant black variant) or N,
- *  and brindle dogs also test as carrying K, so it cannot separate KB from kbr. */
+/** DNA result options, written as on the lab report. Brindle dogs also test as
+ *  Kᴮ, so for K the result cannot separate Kᴮ from kᵇʳ. */
 function dnaLabel(l: Locus, [a, b]: Pair): string {
-  if (l === "K") return [a, b].map(i => (i === 2 ? "N" : "K")).join("/");
+  if (l === "K") return [a, b].map(i => ALLELES.K[i === 2 ? 2 : 0]).join("/");
   return `${ALLELES[l][a]}/${ALLELES[l][b]}`;
 }
-export const dnaOptions = (l: Locus) => [...new Set(pairs(l).map(p => dnaLabel(l, p)))];
 
-export type Look = { base: string; mask: boolean; maskable: boolean; white: White };
+/** Results from labs that do not separate every allele, with the genotypes they can mean.
+ *  n = no Kᴮ found (kᵇʳ or kʸ). Eˣ = no mask allele (E or e). */
+const PARTIAL_RESULTS: Partial<Record<Locus, Record<string, Pair[]>>> = {
+  K: { "Kᴮ/n": [[0, 1], [0, 2], [1, 2]], "n/n": [[1, 1], [1, 2], [2, 2]] },
+  E: { "Eᵐ/Eˣ": [[0, 1], [0, 2]], "Eˣ/Eˣ": [[1, 1], [1, 2], [2, 2]] },
+};
+
+export const dnaOptions = (l: Locus) =>
+  [...new Set([...pairs(l).map(p => dnaLabel(l, p)), ...Object.keys(PARTIAL_RESULTS[l] ?? {})])];
+
+function fitsResult(l: Locus, pair: Pair, result: string): boolean {
+  const partial = PARTIAL_RESULTS[l]?.[result];
+  return partial ? partial.some(([a, b]) => a === pair[0] && b === pair[1]) : dnaLabel(l, pair) === result;
+}
+
+/** True when a DNA result leaves only one possible genotype. */
+export const isExactResult = (l: Locus, result?: string) =>
+  !!result && pairs(l).filter(p => fitsResult(l, p, result)).length === 1;
+
+export type Look = {
+  base: string;
+  pigment: Pigment;
+  pattern: Pattern;
+  mask: boolean;
+  maskable: boolean;
+  white: White;
+};
+
+const PIGMENT_NAMES: Record<Pigment, { dark: string; fawn: string }> = {
+  black: { dark: "Black", fawn: "Red or fawn" },
+  blue: { dark: "Blue", fawn: "Blue fawn" },
+  liver: { dark: "Liver", fawn: "Liver fawn" },
+  lilac: { dark: "Lilac", fawn: "Lilac fawn" },
+};
+
+/** The name breeders use for a combination of pigment and pattern. */
+export function coatName(pigment: Pigment, pattern: Pattern): string {
+  const { dark, fawn } = PIGMENT_NAMES[pigment];
+  switch (pattern) {
+    case "solid": return dark;
+    case "sable": return fawn;
+    case "brindle": return pigment === "black" ? "Brindle" : `${dark} brindle`;
+    case "tan": return `${dark} and tan`;
+    case "tanBrindle": return `${dark} and tan (brindled tan)`;
+  }
+}
 
 export function look(g: Genotype): Look {
   const has = (l: Locus, i: number) => g[l].includes(i);
   const liver = g.B[0] === 1, dilute = g.D[0] === 1;
-  const dark = liver ? (dilute ? "Lilac" : "Liver") : dilute ? "Blue" : "Black";
-  const red = (dilute ? "Blue fawn" : "Red or fawn") + (liver ? " (liver nose)" : "");
-  const white: White = (["little", "some", "mostly"] as const)[g.S[0] + g.S[1]];
-  const out = (base: string, maskable = false): Look =>
-    ({ base, maskable, mask: maskable && has("E", 0), white });
+  const pigment: Pigment = liver ? (dilute ? "lilac" : "liver") : dilute ? "blue" : "black";
+  const white: White = (["little", "some", "piebald"] as const)[g.S[0] + g.S[1]];
+  const out = (pattern: Pattern, maskable = false): Look =>
+    ({ base: coatName(pigment, pattern), pigment, pattern, maskable, mask: maskable && has("E", 0), white });
 
-  if (g.E[0] === 2) return out(red);              // e/e hides K and A
-  if (has("K", 0)) return out(dark);              // dominant black
+  if (g.E[0] === 2) return out("sable");          // e/e hides K and A
+  if (has("K", 0)) return out("solid");           // dominant black
   const agouti = g.A[0];                          // most dominant A allele
-  if (agouti === 2) return out(dark);             // recessive black
+  if (agouti === 2) return out("solid");          // recessive black
   const brindle = has("K", 1);
-  if (agouti === 1) return out(`${dark} and tan${brindle ? " (brindled tan)" : ""}`, true);
-  if (brindle) return out(dark === "Black" ? "Brindle" : `${dark} brindle`, true);
-  return out(red, true);
+  if (agouti === 1) return out(brindle ? "tanBrindle" : "tan", true);
+  return out(brindle ? "brindle" : "sable", true);
 }
 
 function allGenotypes(): Genotype[] {
@@ -64,24 +115,28 @@ function allGenotypes(): Genotype[] {
     [{} as Genotype]);
 }
 const ALL = allGenotypes();
-export const COLORS = [...new Set(ALL.map(g => look(g).base))].sort();
+const LOOKS = new Map(ALL.map(look).map(x => [x.base, x]));
+export const COLORS = [...LOOKS.keys()].sort();
+/** Pigment and pattern of a named color, for drawing it. */
+export const lookOfColor = (color: string) => LOOKS.get(color);
 
 function weight(g: Genotype, p: Parent): number {
   let w = 1;
   for (const l of LOCI) {
     const [a, b] = g[l];
     const tested = p.dna[l];
-    if (tested && dnaLabel(l, g[l]) !== tested) return 0;
+    if (tested && !fitsResult(l, g[l], tested)) return 0;
     // Also applies to tested genes, to split results that cover several genotypes (K).
     w *= FREQ[l][a] * FREQ[l][b] * (a === b ? 1 : 2);
   }
   const x = look(g);
   if (p.color && x.base !== p.color) return 0;
+  if (p.mask === "yes" && g.E[0] === 2) return 0; // e/e cannot make a dark mask
   if (p.mask && x.maskable && x.mask !== (p.mask === "yes")) return 0;
   // White is a soft clue: Irish spotting is not covered by the piebald test.
-  if (p.white === "mostly" && x.white !== "mostly") w *= 0.05;
-  if (p.white === "little" && x.white === "mostly") return 0;
-  if (p.white === "some" && x.white === "mostly") w *= 0.05;
+  if (p.white === "piebald" && x.white !== "piebald") w *= 0.05;
+  if (p.white === "little" && x.white === "piebald") return 0;
+  if (p.white === "some" && x.white === "piebald") w *= 0.05;
   if (p.white === "little" && x.white === "some") w *= 0.3;
   return w;
 }
@@ -103,7 +158,7 @@ function gametes(p: Parent): Map<string, number> | null {
   return out;
 }
 
-export type Result = { base: string; mask: boolean; p: number };
+export type Result = Pick<Look, "base" | "pigment" | "pattern" | "mask"> & { p: number };
 export type Litter = { colors: Result[]; white: Record<White, number> };
 
 export function cross(sire: Parent, dam: Parent): Litter | { error: string } {
@@ -113,7 +168,7 @@ export function cross(sire: Parent, dam: Parent): Litter | { error: string } {
     return { error: `The ${who}'s color and DNA results contradict each other. Check them.` };
   }
   const colors = new Map<string, Result>();
-  const white: Record<White, number> = { little: 0, some: 0, mostly: 0 };
+  const white: Record<White, number> = { little: 0, some: 0, piebald: 0 };
   for (const [a, pa] of s) for (const [b, pb] of d) {
     const g = {} as Genotype;
     LOCI.forEach((l, i) => {
@@ -121,7 +176,7 @@ export function cross(sire: Parent, dam: Parent): Litter | { error: string } {
       g[l] = x < y ? [x, y] : [y, x];
     });
     const x = look(g), p = pa * pb, key = x.base + x.mask;
-    const r = colors.get(key) ?? { base: x.base, mask: x.mask, p: 0 };
+    const r = colors.get(key) ?? { base: x.base, pigment: x.pigment, pattern: x.pattern, mask: x.mask, p: 0 };
     r.p += p;
     colors.set(key, r);
     white[x.white] += p;

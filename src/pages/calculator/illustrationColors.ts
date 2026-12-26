@@ -1,0 +1,21 @@
+import type { Pigment } from "./genetics";
+import type { RedTone } from "./types";
+
+export const PIGMENT_COLORS: Record<Pigment, { coat: string; nose: string; eye: string }> = {
+  black: { coat: "#38322f", nose: "#1b1817", eye: "#8a4b1e" },
+  blue: { coat: "#76828d", nose: "#525c66", eye: "#b08d3c" },
+  liver: { coat: "#6f3f26", nose: "#84503a", eye: "#d19a34" },
+  lilac: { coat: "#ab958c", nose: "#a5837a", eye: "#d1ad4f" },
+};
+
+/** Red pigment by shade. d/d makes it a little lighter; brindle dogs have a browner base coat. */
+export const RED_COLORS: Record<RedTone, { full: string; diluted: string; brindle: string; dilutedBrindle: string }> = {
+  red: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#ad6d3b", dilutedBrindle: "#b9845a" },
+  dark: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#ad6d3b", dilutedBrindle: "#b9845a" },
+  fawn: { full: "#dcb588", diluted: "#dfc3a0", brindle: "#c9a577", dilutedBrindle: "#cfb595" },
+  cream: { full: "#f1e2c6", diluted: "#f1e2c6", brindle: "#f1e2c6", dilutedBrindle: "#f1e2c6" },
+};
+
+export const WHITE_COLOR = "#fffdf9";
+
+export const LINE_COLOR = "#0d0b0a";

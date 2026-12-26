@@ -111,7 +111,7 @@ export const healthData = [
         color: '',
         title: 'A Locus - Agouti',
         description:
-            ['Autosomal recessive', 'aʷ/aʷ, Aʸ/Aʸ - non-carrier of tricolor'],
+            ['Aʸ autosomal dominant, a autosomal recessive', 'Aʸ/Aʸ - non-carrier of tricolor'],
     },
     {
         icon: IconPalette,
@@ -132,7 +132,7 @@ export const healthData = [
         color: '',
         title: 'E Locus - Extension',
         description:
-            ['Autosomal recessive', 'Eᵐ/E - melanistic mask'],
+            ['Eᵐ autosomal dominant, e autosomal recessive', 'Eᵐ/E - melanistic mask'],
     },
     {
         icon: IconPalette,
@@ -148,11 +148,11 @@ export const healthData = [
         description:
             ['Autosomal codominant', 'Low shedding'],
     },
-    // {
-    //     icon: IconPaw,
-    //     color: '',
-    //     title: 'Polydactyly',
-    //     description:
-    //         ['Autosomal dominant', 'Non-carrier of polydactyly'],
-    // },
+    {
+        icon: IconPaw,
+        color: '',
+        title: 'Polydactyly - LMBR1',
+        description:
+            ['Autosomal dominant', 'Non-carrier of polydactyly'],
+    },
 ];

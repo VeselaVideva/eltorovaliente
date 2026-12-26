@@ -1,0 +1,97 @@
+import { useId } from "react";
+
+import { Box } from "@mantine/core";
+
+import { LINE_COLOR, PIGMENT_COLORS, RED_COLORS, WHITE_COLOR } from "../illustrationColors";
+import { SHAPES } from "../illustrationShapes";
+import type { IllustrationProps } from "../types";
+
+const CANVAS = { width: 878, height: 504 };
+
+/** An AmStaff made of separate layers, so any combination of genes can be shown. */
+export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
+  const id = useId().replace(/:/g, "");
+  const { pigment, pattern, mask, white } = coat;
+  const dark = PIGMENT_COLORS[pigment];
+  const dilute = pigment === "blue" || pigment === "lilac";
+  // Without a chosen shade, draw what the usual name says: "Blue fawn", "Liver fawn", "Lilac fawn"
+  const reds = RED_COLORS[coat.tone ?? (pattern === "sable" && pigment !== "black" ? "fawn" : "red")];
+  const red = pattern === "brindle"
+    ? (dilute ? reds.dilutedBrindle : reds.brindle)
+    : (dilute ? reds.diluted : reds.full);
+  const coatPaths = white === "piebald"
+    ? SHAPES.piebald[(coat.layout ?? 0) % SHAPES.piebald.length]
+    : [SHAPES.coat];
+  const hasTan = pattern === "tan" || pattern === "tanBrindle";
+
+  // A black brindle has the same stripes, but so wide that little red is left between them
+  const wide = coat.tone === "dark";
+  const stripes = (
+    // The pale stroke softens the edges of the stripes
+    <path d={SHAPES.stripes} transform="scale(0.5)" fill={dark.coat} fillRule="evenodd"
+      stroke={dark.coat} strokeOpacity={wide ? 0.9 : 0.35} strokeWidth={wide ? 13 : 6} />
+  );
+  const pigmented = (
+    <>
+      <rect {...CANVAS} fill={pattern === "solid" || hasTan ? dark.coat : red} />
+      {pattern === "brindle" && stripes}
+      {hasTan && SHAPES.tan.map(d => <path key={d} d={d} fill={red} />)}
+      {pattern === "tanBrindle" && <g clipPath={`url(#${id}-tan)`}>{stripes}</g>}
+      {/* A red or fawn coat shows through the mask a little, so it is a dark brown and not pure black */}
+      {mask && white === "little" && (
+        <ellipse cx={76} cy={160} rx={72} ry={56} fill={`url(#${id}-mask)`}
+          opacity={pattern === "sable" ? 0.84 : 1} />
+      )}
+      {/* With a white muzzle, the mask is left only at the corner of the lip, and as a light shade around the eye */}
+      {mask && white !== "little" && (
+        <>
+          <ellipse cx={127} cy={181} rx={27} ry={17} transform="rotate(20 127 181)" fill={`url(#${id}-lip)`} />
+          <ellipse cx={102} cy={131} rx={15} ry={10.5} fill={`url(#${id}-mask)`} opacity={0.35} />
+        </>
+      )}
+    </>
+  );
+
+  return (
+    <Box component="svg" viewBox="42 14 800 468" role="img" aria-label={label}
+      sx={{ display: "block", width: "100%", height: "auto", opacity: faded ? 0.18 : 1 }}>
+      <defs>
+        <clipPath id={`${id}-body`}><path d={SHAPES.body} /></clipPath>
+        {hasTan && <clipPath id={`${id}-tan`}>{SHAPES.tan.map(d => <path key={d} d={d} />)}</clipPath>}
+        {white !== "little" && (
+          <clipPath id={`${id}-coat`}>{coatPaths.map(d => <path key={d} d={d} clipRule="evenodd" />)}</clipPath>
+        )}
+        <radialGradient id={`${id}-mask`}>
+          <stop offset={0.6} stopColor={dark.coat} />
+          <stop offset={1} stopColor={dark.coat} stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id={`${id}-lip`}>
+          <stop offset={0.3} stopColor={dark.coat} stopOpacity={0.88} />
+          <stop offset={1} stopColor={dark.coat} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+
+      {/* A gray edge keeps dark dogs visible in dark mode */}
+      <path d={SHAPES.body} fill="none" stroke="#999" strokeWidth={2.5} />
+      <g clipPath={`url(#${id}-body)`}>
+        {white === "little" ? (
+          <>
+            {pigmented}
+            {SHAPES.whiteLittle.map(d => <path key={d} d={d} fill={WHITE_COLOR} />)}
+          </>
+        ) : (
+          <>
+            <rect {...CANVAS} fill={WHITE_COLOR} />
+            <g clipPath={`url(#${id}-coat)`}>{pigmented}</g>
+            {white === "some" && SHAPES.whiteExtra.map(d => <path key={d} d={d} fill={WHITE_COLOR} />)}
+          </>
+        )}
+      </g>
+      <path d={SHAPES.lines} fill={LINE_COLOR} fillRule="evenodd" />
+      {white === "some" && <path d={SHAPES.markingLines} fill={LINE_COLOR} fillRule="evenodd" />}
+      {SHAPES.skin.map(d => <path key={d} d={d} fill={dark.nose} stroke={LINE_COLOR} strokeWidth={0.8} />)}
+      <path d={SHAPES.nose} fill={dark.nose} fillRule="evenodd" />
+      <circle cx={101} cy={131} r={2.3} fill={dark.eye} />
+    </Box>
+  );
+}
