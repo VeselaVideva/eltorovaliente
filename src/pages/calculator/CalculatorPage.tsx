@@ -3,7 +3,7 @@ import { memo, useCallback, useState } from "react";
 import { Container, Tabs, Text, Title } from "@mantine/core";
 import { IconBook, IconCalculator, IconDna, IconPalette, IconQuestionMark } from "@tabler/icons-react";
 
-import { genotypeOfCoat } from "./coats";
+import { genotypeOfCoat, usualShade } from "./coats";
 import { ColorChart } from "./components/ColorChart";
 import { ColorQuiz } from "./components/ColorQuiz";
 import { GeneExplorer } from "./components/GeneExplorer";
@@ -35,7 +35,7 @@ export default function CalculatorPage() {
 
   const explore = useCallback((coat: Coat) => {
     setGenotype(genotypeOfCoat(coat));
-    setShade(!coat.tone || coat.tone === "cream" ? "medium" : coat.tone);
+    setShade(!coat.tone || coat.tone === "cream" ? usualShade(coat) : coat.tone);
     setLayout(coat.layout ?? 0);
     setTab("explorer");
     window.scrollTo({ top: 0 });
@@ -55,7 +55,7 @@ export default function CalculatorPage() {
             <Tabs.Tab key={value} value={value} icon={<Icon size="1rem" />}>{label}</Tabs.Tab>
           ))}
         </Tabs.List>
-        <Tabs.Panel value="calculator"><Calculator /></Tabs.Panel>
+        <Tabs.Panel value="calculator"><Calculator onExplore={explore} /></Tabs.Panel>
         <Tabs.Panel value="explorer"><GeneExplorer genotype={genotype} shade={shade} layout={layout} onChange={setGenotype} onShadeChange={setShade} /></Tabs.Panel>
         <Tabs.Panel value="chart"><Chart onExplore={explore} /></Tabs.Panel>
         <Tabs.Panel value="guide"><Guide /></Tabs.Panel>

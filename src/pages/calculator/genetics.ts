@@ -150,45 +150,131 @@ function weight(g: Genotype, p: Parent): number {
   return w;
 }
 
+type Candidate = { genotype: Genotype; weight: number };
+
+/** Every set of genes that fits what is known about a parent, with how likely it is. */
+const candidates = (p: Parent): Candidate[] =>
+  ALL.map(genotype => ({ genotype, weight: weight(genotype, p) })).filter(c => c.weight > 0);
+
 /** Probability of each set of genes a parent can pass to a puppy. */
-function gametes(p: Parent): Map<string, number> | null {
+function gametes(dogs: Candidate[]): Map<string, number> {
   const out = new Map<string, number>();
-  let total = 0;
-  for (const g of ALL) {
-    const w = weight(g, p);
-    if (!w) continue;
-    total += w;
+  const total = dogs.reduce((sum, d) => sum + d.weight, 0);
+  for (const { genotype: g, weight: w } of dogs) {
     let hs: string[] = [""];
     for (const l of LOCI) hs = hs.flatMap(h => g[l].map(i => h + i));
-    for (const h of hs) out.set(h, (out.get(h) ?? 0) + w / hs.length);
+    for (const h of hs) out.set(h, (out.get(h) ?? 0) + w / hs.length / total);
   }
-  if (!total) return null;
-  out.forEach((v, k) => out.set(k, v / total));
   return out;
+}
+
+const PUPPY_LOOKS = new Map<string, Look>();
+function puppyLook(a: string, b: string): Look {
+  const key = a + b;
+  let x = PUPPY_LOOKS.get(key);
+  if (!x) {
+    const g = {} as Genotype;
+    LOCI.forEach((l, i) => { g[l] = a[i] < b[i] ? [+a[i], +b[i]] : [+b[i], +a[i]]; });
+    x = look(g);
+    PUPPY_LOOKS.set(key, x);
+  }
+  return x;
 }
 
 export type Result = Pick<Look, "base" | "pigment" | "pattern" | "mask"> & { p: number };
 export type Litter = { colors: Result[]; white: Record<White, number> };
 
-export function cross(sire: Parent, dam: Parent): Litter | { error: string } {
-  const s = gametes(sire), d = gametes(dam);
-  if (!s || !d) {
-    const who = !s ? "father" : "mother";
-    return { error: `The ${who}'s color and DNA results contradict each other. Check them.` };
-  }
+function litterOf(sire: Map<string, number>, dam: Map<string, number>): Litter {
   const colors = new Map<string, Result>();
   const white: Record<White, number> = { little: 0, some: 0, piebald: 0 };
-  for (const [a, pa] of s) for (const [b, pb] of d) {
-    const g = {} as Genotype;
-    LOCI.forEach((l, i) => {
-      const x = +a[i], y = +b[i];
-      g[l] = x < y ? [x, y] : [y, x];
-    });
-    const x = look(g), p = pa * pb, key = x.base + x.mask;
+  for (const [a, pa] of sire) for (const [b, pb] of dam) {
+    const x = puppyLook(a, b), p = pa * pb, key = x.base + x.mask;
     const r = colors.get(key) ?? { base: x.base, pigment: x.pigment, pattern: x.pattern, mask: x.mask, p: 0 };
     r.p += p;
     colors.set(key, r);
     white[x.white] += p;
   }
   return { colors: [...colors.values()].sort((a, b) => b.p - a.p), white };
+}
+
+export function cross(sire: Parent, dam: Parent): Litter | { error: string } {
+  const s = candidates(sire), d = candidates(dam);
+  if (!s.length || !d.length) {
+    const who = !s.length ? "father" : "mother";
+    return { error: `The ${who}'s color and DNA results contradict each other. Check them.` };
+  }
+  return litterOf(gametes(s), gametes(d));
+}
+
+/** What the puppies' chances depend on, and the genes that can change it. */
+const TRAITS: { name: string; loci: Locus[]; has: (r: Result) => boolean }[] = [
+  { name: "black or other solid-colored puppies", loci: ["K"], has: r => r.pattern === "solid" },
+  { name: "brindle puppies", loci: ["K", "A"], has: r => r.pattern === "brindle" },
+  { name: "red or fawn puppies", loci: ["K", "A", "E"], has: r => r.pattern === "sable" },
+  { name: "puppies with tan points", loci: ["K", "A"], has: r => r.pattern === "tan" || r.pattern === "tanBrindle" },
+  { name: "puppies with a mask", loci: ["E"], has: r => r.mask },
+  { name: "blue puppies", loci: ["D"], has: r => r.pigment === "blue" || r.pigment === "lilac" },
+  { name: "liver puppies", loci: ["B"], has: r => r.pigment === "liver" || r.pigment === "lilac" },
+];
+
+export type TestAdvice = {
+  parent: "father" | "mother";
+  locus: Locus;
+  trait: string;
+  /** Chance of the trait for each result the test can give */
+  outcomes: { result: string; p: number }[];
+  /** How much the test is expected to change that chance */
+  gain: number;
+};
+
+const MIN_RESULT = 0.02; // results less likely than this are not mentioned
+const MIN_GAIN = 0.02;
+
+/** White does not depend on the other genes, so leaving S out makes the many litters below quicker to compare. */
+function withoutS(genes: Map<string, number>): Map<string, number> {
+  const out = new Map<string, number>();
+  genes.forEach((p, key) => {
+    const short = `${key.slice(0, -1)}0`;
+    out.set(short, (out.get(short) ?? 0) + p);
+  });
+  return out;
+}
+
+/** The DNA tests that would change what we know about this litter the most. */
+export function usefulTests(sire: Parent, dam: Parent): TestAdvice[] {
+  const dogs = { father: candidates(sire), mother: candidates(dam) };
+  if (!dogs.father.length || !dogs.mother.length) return [];
+  const chance = (litter: Litter, has: (r: Result) => boolean) =>
+    litter.colors.reduce((sum, r) => sum + (has(r) ? r.p : 0), 0);
+
+  return (["father", "mother"] as const).flatMap(parent => {
+    const own = dogs[parent];
+    const mate = withoutS(gametes(dogs[parent === "father" ? "mother" : "father"]));
+    const total = own.reduce((sum, d) => sum + d.weight, 0);
+    return LOCI.filter(l => l !== "S").flatMap((locus): TestAdvice[] => {
+      const byResult = new Map<string, Candidate[]>();
+      for (const d of own) {
+        const result = dnaLabel(locus, d.genotype[locus]);
+        const fitting = byResult.get(result);
+        if (fitting) fitting.push(d);
+        else byResult.set(result, [d]);
+      }
+      if (byResult.size < 2) return [];
+      const results = [...byResult].map(([result, fitting]) => ({
+        result,
+        likely: fitting.reduce((sum, d) => sum + d.weight, 0) / total,
+        litter: litterOf(withoutS(gametes(fitting)), mate),
+      }));
+      const [best] = TRAITS.filter(t => t.loci.includes(locus)).map(({ name, has }) => {
+        const outcomes = results.map(r => ({ ...r, p: chance(r.litter, has) }));
+        const now = outcomes.reduce((sum, o) => sum + o.likely * o.p, 0);
+        return {
+          parent, locus, trait: name,
+          outcomes: outcomes.filter(o => o.likely >= MIN_RESULT).map(({ result, p }) => ({ result, p })),
+          gain: outcomes.reduce((sum, o) => sum + o.likely * Math.abs(o.p - now), 0),
+        };
+      }).sort((a, b) => b.gain - a.gain);
+      return best.gain >= MIN_GAIN && best.outcomes.length > 1 ? [best] : [];
+    });
+  }).sort((a, b) => b.gain - a.gain);
 }

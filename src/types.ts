@@ -43,3 +43,8 @@ export type PedigreeCardProps = {
     /** Smaller text for the oldest generation */
     compact: boolean;
 };
+
+export type PageMeta = {
+    title: string;
+    description: string;
+};

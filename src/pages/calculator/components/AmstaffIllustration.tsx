@@ -3,6 +3,7 @@ import { useId } from "react";
 import { Box } from "@mantine/core";
 
 import { BRINDLE_TEXTURES } from "../brindleTextures";
+import { usualShade } from "../coats";
 import { LINE_COLOR, PIGMENT_COLORS, RED_COLORS, WHITE_COLOR } from "../illustrationColors";
 import { SHAPES } from "../illustrationShapes";
 import type { IllustrationProps } from "../types";
@@ -15,9 +16,7 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
   const { pigment, pattern, mask, white } = coat;
   const dark = PIGMENT_COLORS[pigment];
   const dilute = pigment === "blue" || pigment === "lilac";
-  // Without a chosen shade, draw what the usual name says: "Blue fawn" is fawn and "Blue brindle" mostly blue
-  const usualTone = pattern === "sable" ? "fawn" : pattern === "brindle" ? "dark" : "medium";
-  const tone = coat.tone ?? (pigment === "black" ? "medium" : usualTone);
+  const tone = coat.tone ?? usualShade(coat);
   const reds = RED_COLORS[tone];
   const red = pattern === "brindle"
     ? (dilute ? reds.dilutedBrindle : reds.brindle)

@@ -8,6 +8,7 @@ import HomePage from "./pages/home/HomePage";
 import { homeSections } from "./pages/home/sections";
 import { Footer } from "./components/Layout/Footer";
 import { HeaderMiddle } from "./components/Layout/Header";
+import { usePageMeta } from "./hooks/usePageMeta";
 import { useScrollOnNavigation } from "./hooks/useScrollOnNavigation";
 import './App.css';
 
@@ -15,6 +16,7 @@ const menuLinks = pages.map(({ path, label }) => ({ link: path, label }));
 
 function App() {
     useScrollOnNavigation();
+    usePageMeta();
 
     return (
         <div className="App">

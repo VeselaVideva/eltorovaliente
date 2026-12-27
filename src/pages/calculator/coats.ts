@@ -24,6 +24,12 @@ const BRINDLE_SHADES: typeof SHADES = [{ value: "medium", label: "Medium" }, { v
 /** Shades that can be told apart in a pattern: medium and mostly dark coats exist only in brindles. */
 export const shadesOf = (pattern: Pattern) => (pattern === "brindle" ? BRINDLE_SHADES : SHADES);
 
+/** The shade that a coat's usual name stands for: "Blue fawn" is fawn and "Blue brindle" is mostly blue. */
+export function usualShade({ pigment, pattern }: Pick<Coat, "pigment" | "pattern">): Shade {
+  if (pigment === "black") return "medium";
+  return pattern === "sable" ? "fawn" : pattern === "brindle" ? "dark" : "medium";
+}
+
 /** Fawn and red dogs and brindles are named by their shade; it is not visible or not named in other coats. */
 export const hasShade = (pattern: Pattern) => pattern === "sable" || pattern === "brindle";
 
@@ -59,13 +65,16 @@ export const CHART_ROWS = PATTERNS.flatMap((row): (Omit<(typeof PATTERNS)[number
     }))
     : [row]);
 
-/** Visible colors a parent can have, with every shade listed separately. */
-export const PARENT_COLORS: { label: string; color: string; shade?: Shade }[] = COLORS.flatMap(color => {
+const PATTERN_ORDER: Pattern[] = ["solid", "sable", "brindle", "tan", "tanBrindle"];
+const orderOf = (color: string) => PATTERN_ORDER.indexOf(lookOfColor(color)?.pattern ?? "solid");
+
+/** Visible colors a parent can have, in the order of the color chart and with every shade listed separately. */
+export const PARENT_COLORS: { label: string; color: string; shade?: Shade }[] = [...COLORS].sort((a, b) => orderOf(a) - orderOf(b)).flatMap(color => {
   const known = lookOfColor(color);
   return known && hasShade(known.pattern)
     ? shadesOf(known.pattern).map(({ value }) => ({ label: shadeName(known.pigment, known.pattern, value), color, shade: value }))
     : [{ label: color, color }];
-}).sort((a, b) => a.label.localeCompare(b.label));
+});
 
 const DISCOURAGED_NOTE = "Not encouraged by the AKC breed standard.";
 

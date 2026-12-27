@@ -2,6 +2,8 @@ import type { Genotype, Locus, Parent, Pattern, Pigment, Shade, White } from "./
 
 export type RedTone = Shade | "cream";
 
+export type Option = { value: string; label: string };
+
 export type Coat = {
   pigment: Pigment;
   pattern: Pattern;
@@ -25,7 +27,30 @@ export type StandardWarningProps = {
 export type ParentFormProps = {
   title: string;
   value: Parent;
+  showDna: boolean;
   onChange: (parent: Parent) => void;
+};
+
+export type CoatPickerProps = {
+  title: string;
+  value: Parent;
+  onChange: (picked: Pick<Parent, "color" | "shade">) => void;
+};
+
+export type LitterCalculatorProps = {
+  onExplore: (coat: Coat) => void;
+};
+
+export type TestAdviceProps = {
+  sire: Parent;
+  dam: Parent;
+};
+
+export type LitterPdfData = {
+  parents: { title: string; lines: string[]; dog: SVGSVGElement | null }[];
+  puppies: { name: string; p: number; dog: SVGSVGElement | null }[];
+  tests: string[];
+  notes: string[];
 };
 
 export type GeneExplorerProps = {

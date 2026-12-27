@@ -3,8 +3,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/petsjd8z/eltorovaliente.com/
     - /bin/cp build/index.html $DEPLOYPATH
-    - /bin/mkdir -p ${DEPLOYPATH}calculator
-    - /bin/cp build/index.html ${DEPLOYPATH}calculator/
+    - /bin/cp -r build/calculator $DEPLOYPATH
     - /bin/cp build/favicon.ico $DEPLOYPATH
     - /bin/cp build/manifest.json $DEPLOYPATH
     - /bin/cp -r build/images $DEPLOYPATH
