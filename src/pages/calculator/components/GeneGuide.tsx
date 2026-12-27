@@ -14,6 +14,7 @@ const SOURCES = [
   { label: "PLOS ONE (2014): study of white spotting and the MITF gene in dogs", href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0104363" },
   { label: "PLOS ONE (2019): color gene frequencies in dog breeds, with up to 297 AmStaffs", href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0223995" },
   { label: "AKC breed standard (PDF)", href: "https://images.akc.org/pdf/breeds/standards/AmericanStaffordshireTerrier.pdf" },
+  { label: "FCI breed standard No. 286 (PDF)", href: "https://www.fci.be/Nomenclature/Standards/286g03-en.pdf" },
   { label: "UC Davis Veterinary Genetics Laboratory: Dog coat color", href: "https://vgl.ucdavis.edu/resources/dog-coat-color" },
   { label: "Eurovetgene: A locus", href: "https://www.eurovetgene.com/a-locus-4" },
   { label: "Eurovetgene: B locus", href: "https://www.eurovetgene.com/b-locus-2" },

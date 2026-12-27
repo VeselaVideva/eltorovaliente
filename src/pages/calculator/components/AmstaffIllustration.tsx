@@ -23,7 +23,7 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
     ? (dilute ? reds.dilutedBrindle : reds.brindle)
     : (dilute ? reds.diluted : reds.full);
   const coatPaths = white === "piebald"
-    ? SHAPES.piebald[(coat.layout ?? 0) % SHAPES.piebald.length]
+    ? [...SHAPES.piebald[(coat.layout ?? 0) % SHAPES.piebald.length], SHAPES.piebaldTail]
     : [SHAPES.coat];
   const hasTan = pattern === "tan" || pattern === "tanBrindle";
 
@@ -82,7 +82,8 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
           <>
             <rect {...CANVAS} fill={WHITE_COLOR} />
             <g clipPath={`url(#${id}-coat)`}>{pigmented}</g>
-            {white === "some" && SHAPES.whiteExtra.map(d => <path key={d} d={d} fill={WHITE_COLOR} />)}
+            {white === "some" && <path d={SHAPES.whiteBelly} fill={WHITE_COLOR} />}
+            <path d={SHAPES.whiteTailTip} fill={WHITE_COLOR} />
           </>
         )}
       </g>
