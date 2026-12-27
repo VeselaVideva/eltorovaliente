@@ -73,10 +73,6 @@ function fitsResult(l: Locus, pair: Pair, result: string): boolean {
   return partial ? partial.some(([a, b]) => a === pair[0] && b === pair[1]) : dnaLabel(l, pair) === result;
 }
 
-/** True when a DNA result leaves only one possible genotype. */
-export const isExactResult = (l: Locus, result?: string) =>
-  !!result && pairs(l).filter(p => fitsResult(l, p, result)).length === 1;
-
 export type Look = {
   base: string;
   pigment: Pigment;
@@ -146,11 +142,8 @@ function weight(g: Genotype, p: Parent): number {
   if (p.color && x.base !== p.color) return 0;
   if (p.mask === "yes" && g.E[0] === 2) return 0; // e/e cannot make a dark mask
   if (p.mask && x.maskable && x.mask !== (p.mask === "yes")) return 0;
-  // White is a soft clue: Irish spotting is not covered by the piebald test.
-  if (p.white === "piebald" && x.white !== "piebald") w *= 0.05;
+  // The only certain link between visible white and S: two copies of sᵖ always give a lot of white.
   if (p.white === "little" && x.white === "piebald") return 0;
-  if (p.white === "some" && x.white === "piebald") w *= 0.05;
-  if (p.white === "little" && x.white === "some") w *= 0.3;
   return w;
 }
 
@@ -201,13 +194,18 @@ function litterOf(sire: Map<string, number>, dam: Map<string, number>): Litter {
   return { colors: [...colors.values()].sort((a, b) => b.p - a.p), white };
 }
 
-export function cross(sire: Parent, dam: Parent): Litter | { error: string } {
+/** True when only one set of color genes fits the parent. S is left out, because it does not change the colors. */
+const isCertain = (dogs: Candidate[]) =>
+  dogs.every(d => LOCI.every(l => l === "S" || String(d.genotype[l]) === String(dogs[0].genotype[l])));
+
+/** "estimated" = at least one color gene of a parent had to be filled in with how common it is. */
+export function cross(sire: Parent, dam: Parent): Litter & { estimated: boolean } | { error: string } {
   const s = candidates(sire), d = candidates(dam);
   if (!s.length || !d.length) {
     const who = !s.length ? "father" : "mother";
     return { error: `The ${who}'s color and DNA results contradict each other. Check them.` };
   }
-  return litterOf(gametes(s), gametes(d));
+  return { ...litterOf(gametes(s), gametes(d)), estimated: !isCertain(s) || !isCertain(d) };
 }
 
 /** What the puppies' chances depend on, and the genes that can change it. */
@@ -247,6 +245,7 @@ function withoutS(genes: Map<string, number>): Map<string, number> {
 /** The DNA tests that would change what we know about this litter the most. */
 export function usefulTests(sire: Parent, dam: Parent): TestAdvice[] {
   const dogs = { father: candidates(sire), mother: candidates(dam) };
+  const known = { father: sire.dna, mother: dam.dna };
   if (!dogs.father.length || !dogs.mother.length) return [];
   const chance = (litter: Litter, has: (r: Result) => boolean) =>
     litter.colors.reduce((sum, r) => sum + (has(r) ? r.p : 0), 0);
@@ -255,7 +254,8 @@ export function usefulTests(sire: Parent, dam: Parent): TestAdvice[] {
     const own = dogs[parent];
     const mate = withoutS(gametes(dogs[parent === "father" ? "mother" : "father"]));
     const total = own.reduce((sum, d) => sum + d.weight, 0);
-    return LOCI.filter(l => l !== "S").flatMap((locus): TestAdvice[] => {
+    // Repeating the K test does not help: a result such as Kᴮ/n is all that the lab can say
+    return LOCI.filter(l => l !== "S" && !(l === "K" && known[parent].K)).flatMap((locus): TestAdvice[] => {
       const byResult = new Map<string, Candidate[]>();
       for (const d of own) {
         const result = dnaLabel(locus, d.genotype[locus]);

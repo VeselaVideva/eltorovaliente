@@ -38,7 +38,7 @@ export const dnaSelectOptions = (l: Locus): Option[] =>
   [{ value: "", label: "Not tested" }, ...dnaOptions(l).map(o => ({ value: o, label: resultLabel(l, o) }))];
 
 const EXTRA_HINTS: Partial<Record<Locus, string>> = {
-  K: "kᵇʳ is brindle. Lab tests do not identify it, so choose it only if you know it from the dog’s color or relatives. On a lab report, Kᴮ can also mean brindle, and n = kᵇʳ or kʸ.",
+  K: "Lab tests do not identify kᵇʳ (brindle), so choose it only if you know it from the dog’s relatives. n = kᵇʳ or kʸ.",
   E: "Eˣ = no mask allele.",
   S: "N/S on some reports means S/sᵖ.",
 };
@@ -78,9 +78,10 @@ const MIN_POSSIBLE = 0.01;
 /** One suggested DNA test in words. */
 export function adviceText({ parent, locus, trait, outcomes }: TestAdvice): { advice: string; results: string } {
   const decides = outcomes.some(o => o.p < MIN_POSSIBLE) && outcomes.some(o => o.p >= MIN_POSSIBLE);
+  const askFirst = locus === "K" ? " Not every lab can tell brindle apart, so ask first how it reports it." : "";
   return {
     advice: `Test the ${parent} for ${locus}: it ${decides ? `shows whether ${trait} are possible` : `makes the chance of ${trait} more exact`}.`,
-    results: `Chance of ${trait}: ${outcomes.map(o => `${pct(o.p)} with ${o.result}`).join(", ")}.`,
+    results: `Chance of ${trait}: ${outcomes.map(o => `${pct(o.p)} with ${o.result}`).join(", ")}.${askFirst}`,
   };
 }
 

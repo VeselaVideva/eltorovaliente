@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 
 import {
+  Accordion,
   Alert,
   Box,
   Button,
@@ -19,7 +20,7 @@ import { useIntersection } from "@mantine/hooks";
 import { IconDownload } from "@tabler/icons-react";
 
 import { describeLook, EL_TORO, hasShade, standardNote } from "../coats";
-import { cross, emptyParent, isExactResult, LOCI, lookOfColor } from "../genetics";
+import { cross, emptyParent, lookOfColor } from "../genetics";
 import { downloadLitterPdf } from "../litterPdf";
 import { litterPdfTexts, pct } from "../parents";
 import { AmstaffIllustration } from "./AmstaffIllustration";
@@ -63,10 +64,10 @@ export function LitterCalculator({ onExplore }: LitterCalculatorProps) {
   const ready = [sire, dam].every(p => p.color || Object.values(p.dna).some(Boolean));
   const litter = useMemo(() => (ready ? cross(sire, dam) : null), [sire, dam, ready]);
   const colors = litter && "colors" in litter ? litter.colors.filter(c => c.p >= MIN_SHOWN) : [];
-  const estimated = [sire, dam].some(p => LOCI.some(l => !isExactResult(l, p.dna[l])));
+  const estimated = !!litter && "colors" in litter && litter.estimated;
 
   const bothMarked = sire.white === "some" && dam.white === "some";
-  const piebaldTested = [sire, dam].every(p => isExactResult("S", p.dna.S));
+  const piebaldTested = [sire, dam].every(p => p.dna.S);
 
   // Two red parents can have black or brindle puppies only through a parent that is e/e, or when both carry recessive black (a)
   const redParents = [sire, dam].every(p => lookOfColor(p.color)?.pattern === "sable");
@@ -76,8 +77,11 @@ export function LitterCalculator({ onExplore }: LitterCalculatorProps) {
   const hasRare = !!litter && "colors" in litter && litter.colors.length > colors.length;
   const hasShades = colors.some(c => hasShade(c.pattern));
   const whiteText = litter && "colors" in litter && piebaldTested
-    ? `White, from the piebald gene only: little or none ${pct(litter.white.little)}, some ${pct(litter.white.some)}, piebald or mostly white ${pct(litter.white.piebald)}.`
+    ? `White, from the piebald gene only: ${pct(litter.white.piebald)} piebald or mostly white, ${pct(litter.white.some)} with one copy (usually little or no white), ${pct(litter.white.little)} without the gene.`
     : null;
+  // The same notes are used on the page and in the PDF
+  const notes = [estimated && ESTIMATE_NOTE, hasRare && RARE_NOTE, hasShades && SHADE_NOTE, !whiteText && WHITE_NOTE]
+    .filter(note => typeof note === "string");
   const resultsBelow = !!entry && !entry.isIntersecting && entry.boundingClientRect.top > 0;
 
   const setBoth = (father: Parent, mother: Parent) => {
@@ -100,7 +104,7 @@ export function LitterCalculator({ onExplore }: LitterCalculatorProps) {
         notes: [
           darkFromRed && `${DARK_FROM_RED.title} ${DARK_FROM_RED.text}`,
           bothMarked && `${BOTH_MARKED.title}. ${BOTH_MARKED.text}`,
-          estimated && ESTIMATE_NOTE, hasRare && RARE_NOTE, hasShades && SHADE_NOTE, whiteText ?? WHITE_NOTE,
+          ...notes, whiteText,
         ].filter(note => typeof note === "string"),
       });
     } catch {
@@ -185,10 +189,19 @@ export function LitterCalculator({ onExplore }: LitterCalculatorProps) {
                 </Alert>
               )}
               <TestAdvice sire={laterSire} dam={laterDam} />
-              {estimated && <Text size="sm" color="dimmed">{ESTIMATE_NOTE}</Text>}
-              {hasRare && <Text size="sm" color="dimmed">{RARE_NOTE}</Text>}
-              {hasShades && <Text size="sm" color="dimmed">{SHADE_NOTE}</Text>}
-              {whiteText ? <Text>{whiteText}</Text> : <Text size="sm" color="dimmed">{WHITE_NOTE}</Text>}
+              {whiteText && <Text>{whiteText}</Text>}
+              {notes.length > 0 && (
+                <Accordion variant="contained" radius="md">
+                  <Accordion.Item value="notes">
+                    <Accordion.Control><Text size="sm" fw={500}>About these percentages</Text></Accordion.Control>
+                    <Accordion.Panel>
+                      <Stack spacing="xs">
+                        {notes.map(note => <Text key={note} size="sm">{note}</Text>)}
+                      </Stack>
+                    </Accordion.Panel>
+                  </Accordion.Item>
+                </Accordion>
+              )}
             </>}
           </Stack>
         </Box>
