@@ -29,3 +29,17 @@ export type TitleCardProps = {
     number: string;
     finished: boolean;
 };
+
+export type PedigreeDog = {
+    name: string;
+    details: string[];
+    /** Address of the photo; dogs without one have no camera icon */
+    photo?: string;
+};
+
+export type PedigreeCardProps = {
+    dog: PedigreeDog;
+    height: number;
+    /** Smaller text for the oldest generation */
+    compact: boolean;
+};
