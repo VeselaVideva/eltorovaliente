@@ -21,11 +21,24 @@ export const WHITE_OPTIONS: Option[] = [
   { value: "piebald", label: "Piebald (colored patches on white) or mostly white" },
 ];
 
+/** What each K result means, because the K test does not identify brindle. */
+const K_MEANINGS: Record<string, string> = {
+  "Kᴮ/Kᴮ": "black or brindle",
+  "Kᴮ/kʸ": "black or brindle, carries kʸ",
+  "kʸ/kʸ": "not brindle, not dominant black",
+  "Kᴮ/kᵇʳ": "black, carries brindle",
+  "kᵇʳ/kᵇʳ": "brindle, two copies",
+  "kᵇʳ/kʸ": "brindle, one copy",
+  "Kᴮ/n": "black or brindle",
+  "n/n": "brindle or kʸ, not dominant black",
+};
+const resultLabel = (l: Locus, result: string) => l === "K" ? `${result}: ${K_MEANINGS[result]}` : result;
+
 export const dnaSelectOptions = (l: Locus): Option[] =>
-  [{ value: "", label: "Not tested" }, ...dnaOptions(l).map(o => ({ value: o, label: o }))];
+  [{ value: "", label: "Not tested" }, ...dnaOptions(l).map(o => ({ value: o, label: resultLabel(l, o) }))];
 
 const EXTRA_HINTS: Partial<Record<Locus, string>> = {
-  K: "Brindle dogs can also test as Kᴮ. n = kᵇʳ or kʸ.",
+  K: "kᵇʳ is brindle. Lab tests do not identify it, so choose it only if you know it from the dog’s color or relatives. On a lab report, Kᴮ can also mean brindle, and n = kᵇʳ or kʸ.",
   E: "Eˣ = no mask allele.",
   S: "N/S on some reports means S/sᵖ.",
 };

@@ -54,10 +54,14 @@ function dnaLabel(l: Locus, [a, b]: Pair): string {
   return `${ALLELES[l][a]}/${ALLELES[l][b]}`;
 }
 
-/** Results from labs that do not separate every allele, with the genotypes they can mean.
+/** More ways to enter a result, with the genotypes they can mean. Some labs do not separate every allele, and
+ *  kᵇʳ is not identified by the K test, but breeders often know it from the dog's relatives.
  *  n = no Kᴮ found (kᵇʳ or kʸ). Eˣ = no mask allele (E or e). */
 const PARTIAL_RESULTS: Partial<Record<Locus, Record<string, Pair[]>>> = {
-  K: { "Kᴮ/n": [[0, 1], [0, 2], [1, 2]], "n/n": [[1, 1], [1, 2], [2, 2]] },
+  K: {
+    "Kᴮ/kᵇʳ": [[0, 1]], "kᵇʳ/kᵇʳ": [[1, 1]], "kᵇʳ/kʸ": [[1, 2]],
+    "Kᴮ/n": [[0, 1], [0, 2], [1, 2]], "n/n": [[1, 1], [1, 2], [2, 2]],
+  },
   E: { "Eᵐ/Eˣ": [[0, 1], [0, 2]], "Eˣ/Eˣ": [[1, 1], [1, 2], [2, 2]] },
 };
 
