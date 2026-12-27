@@ -30,12 +30,12 @@ export default function CalculatorPage() {
   const [tab, setTab] = useState<string | null>("calculator");
   const [genotype, setGenotype] = useState<Genotype>(() =>
     genotypeOfCoat({ pigment: "black", pattern: "brindle", mask: true, white: "little" }));
-  const [shade, setShade] = useState<Shade>("red");
+  const [shade, setShade] = useState<Shade>("medium");
   const [layout, setLayout] = useState(0);
 
   const explore = useCallback((coat: Coat) => {
     setGenotype(genotypeOfCoat(coat));
-    setShade(!coat.tone || coat.tone === "cream" ? "red" : coat.tone);
+    setShade(!coat.tone || coat.tone === "cream" ? "medium" : coat.tone);
     setLayout(coat.layout ?? 0);
     setTab("explorer");
     window.scrollTo({ top: 0 });

@@ -14,7 +14,7 @@ const WHITE_LEVELS = [
   { value: "piebald", label: "Piebald" },
 ];
 
-const nameOf = ({ pigment, pattern, tone }: Coat) => shadeName(pigment, pattern, !tone || tone === "cream" ? "red" : tone);
+const nameOf = ({ pigment, pattern, tone }: Coat) => shadeName(pigment, pattern, !tone || tone === "cream" ? "medium" : tone);
 
 export function ColorChart({ onExplore }: ColorChartProps) {
   const [mask, setMask] = useState(false);

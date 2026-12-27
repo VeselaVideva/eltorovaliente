@@ -54,7 +54,7 @@ const EXTRA_HINTS: Partial<Record<Locus, string>> = {
 const dnaHint = (l: Locus) => [GENES.find(g => g.locus === l)?.mode, EXTRA_HINTS[l]].filter(Boolean).join(". ");
 
 const EXAMPLE_SIRE: Parent = { color: "Black", mask: "", white: "some", dna: { D: "D/d" } };
-const EXAMPLE_DAM: Parent = { color: "Brindle", shade: "red", mask: "yes", white: "little", dna: { D: "D/d" } };
+const EXAMPLE_DAM: Parent = { color: "Brindle", shade: "medium", mask: "yes", white: "little", dna: { D: "D/d" } };
 
 const MIN_SHOWN = 0.01; // colors less likely than this are not listed
 
@@ -67,7 +67,7 @@ function pct(p: number): string {
 }
 
 /** Name of the parent's color in the list, for example "Red" for a red "Red or fawn" dog. */
-function parentColorLabel({ color, shade = "red" }: Parent): string {
+function parentColorLabel({ color, shade = "medium" }: Parent): string {
   const known = lookOfColor(color);
   return known ? shadeName(known.pigment, known.pattern, shade) : "";
 }

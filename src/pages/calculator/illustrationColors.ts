@@ -10,9 +10,10 @@ export const PIGMENT_COLORS: Record<Pigment, { coat: string; nose: string; eye: 
 
 /** Red pigment by shade. d/d makes it a little lighter; brindle dogs have a browner base coat. */
 export const RED_COLORS: Record<RedTone, { full: string; diluted: string; brindle: string; dilutedBrindle: string }> = {
-  red: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#ad6d3b", dilutedBrindle: "#b9845a" },
-  dark: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#ad6d3b", dilutedBrindle: "#b9845a" },
-  fawn: { full: "#dcb588", diluted: "#dfc3a0", brindle: "#c9a577", dilutedBrindle: "#cfb595" },
+  red: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#bd7434", dilutedBrindle: "#bd8a5c" },
+  medium: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#b86d35", dilutedBrindle: "#c4915f" },
+  dark: { full: "#d27a2e", diluted: "#d08d4f", brindle: "#b06c38", dilutedBrindle: "#b98d6a" },
+  fawn: { full: "#dcb588", diluted: "#dfc3a0", brindle: "#cfa974", dilutedBrindle: "#cfb595" },
   cream: { full: "#f1e2c6", diluted: "#f1e2c6", brindle: "#f1e2c6", dilutedBrindle: "#f1e2c6" },
 };
 

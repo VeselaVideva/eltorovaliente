@@ -12,7 +12,7 @@ export const PIGMENTS: { pigment: Pigment; label: string; genes: string; nose: s
 export const PATTERNS: { pattern: Exclude<Pattern, "tanBrindle">; label: string; genes: string; note: string; hint?: string }[] = [
   { pattern: "solid", label: "Solid", genes: "Kᴮ/–", note: "Dominant black covers the whole coat with dark pigment and hides the pattern underneath. A “seal” dog lets a little of that pattern shine through, so it looks brownish in the sun." },
   { pattern: "sable", label: "Fawn and red", genes: "kʸ/kʸ Aʸ/–", note: "From light tan to deep red. Dark hair tips are called “smut”. With dark hairs along the back and tail, the dog is a “buckskin”; with a much heavier dark overlay, breeders call it “sable”. Geneticists use “sable” for all of these coats.", hint: "Look at the nose, eye rims, lips, paw pads and mask: only they show the dark pigment. The coat is red pigment, so black and liver dogs have the same coat, and dilution makes it only a little lighter." },
-  { pattern: "brindle", label: "Brindle", genes: "kᵇʳ/– Aʸ/–", note: "Dark stripes over a fawn or red coat. The name follows the color that stands out: in a black brindle the red is almost invisible, in a red brindle it is clearly visible." },
+  { pattern: "brindle", label: "Brindle", genes: "kᵇʳ/– Aʸ/–", note: "Dark stripes over a fawn or red coat. The name follows the color that stands out: a black brindle is mostly dark with thin red stripes, and a red or fawn brindle is mostly red or fawn with thin dark stripes." },
   { pattern: "tan", label: "Tan points", genes: "kʸ/kʸ aᵗ/aᵗ", note: "A dark dog with tan eyebrows, muzzle, chest and legs. With white as well, it is a tricolor; with striped tan points, a “trindle”. The breed standard discourages black and tan." },
 ];
 
@@ -20,37 +20,42 @@ export const SHADES: { value: Shade; label: string }[] = [
   { value: "red", label: "Red" },
   { value: "fawn", label: "Fawn" },
 ];
-const BRINDLE_SHADES: typeof SHADES = [{ value: "dark", label: "Mostly dark" }, ...SHADES];
-/** Shades that can be told apart in a pattern: a mostly dark coat exists only in brindles. */
+const BRINDLE_SHADES: typeof SHADES = [{ value: "medium", label: "Medium" }, { value: "dark", label: "Mostly dark" }, ...SHADES];
+/** Shades that can be told apart in a pattern: medium and mostly dark coats exist only in brindles. */
 export const shadesOf = (pattern: Pattern) => (pattern === "brindle" ? BRINDLE_SHADES : SHADES);
 
 /** Fawn and red dogs and brindles are named by their shade; it is not visible or not named in other coats. */
 export const hasShade = (pattern: Pattern) => pattern === "sable" || pattern === "brindle";
 
-/** Like coatName, but with the shade: "Red", "Blue fawn", "Black brindle", "Red brindle, blue stripes". */
+/** Like coatName, but with the shade: "Red", "Blue fawn", "Brindle", "Black brindle", "Red brindle, blue stripes". */
 export function shadeName(pigment: Pigment, pattern: Pattern, shade: Shade): string {
   if (!hasShade(pattern)) return coatName(pigment, pattern);
   const brindle = pattern === "brindle";
   if (brindle && shade === "dark") return `${pigment[0].toUpperCase()}${pigment.slice(1)} brindle`;
   if (shade !== "fawn") {
-    const name = brindle ? "Red brindle" : "Red";
+    const name = !brindle ? "Red" : shade === "red" ? "Red brindle" : "Brindle";
     return pigment === "black" ? name : `${name}, ${pigment} ${brindle ? "stripes" : "nose"}`;
   }
   const name = pigment === "black" ? "Fawn" : coatName(pigment, "sable");
   return brindle ? `${name} brindle` : name;
 }
 
-const SHADE_HINTS: Partial<Record<Shade, string>> = {
-  fawn: "but a paler shade of the red pigment.",
-  dark: "but with so many dark stripes that little red can be seen.",
+/** Every other shade of a pattern is described by how it differs from the first one. */
+const SHADE_HINTS: Partial<Record<Pattern, Partial<Record<Shade, string>>>> = {
+  sable: { fawn: "but a paler shade of the red pigment." },
+  brindle: {
+    dark: "but mostly dark, with thin red stripes.",
+    red: "but mostly red, with thin dark stripes.",
+    fawn: "but mostly fawn, with thin dark stripes.",
+  },
 };
 
 /** Rows of the color chart. Shades of the same pattern have the same genes, but each gets its own row. */
 export const CHART_ROWS = PATTERNS.flatMap((row): (Omit<(typeof PATTERNS)[number], "hint"> & { shade?: Shade; hint?: string })[] =>
   hasShade(row.pattern)
-    ? shadesOf(row.pattern).map(({ value }) => ({
+    ? shadesOf(row.pattern).map(({ value }, i, [first]) => ({
       ...row, shade: value, label: shadeName("black", row.pattern, value),
-      hint: value === "red" ? row.hint : `Same genes as ${shadeName("black", row.pattern, "red").toLowerCase()}, ${SHADE_HINTS[value]}`,
+      hint: i === 0 ? row.hint : `Same genes as ${shadeName("black", row.pattern, first.value).toLowerCase()}, ${SHADE_HINTS[row.pattern]?.[value]}`,
     }))
     : [row]);
 

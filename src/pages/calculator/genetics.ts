@@ -30,9 +30,10 @@ export type White = "little" | "some" | "piebald";
 export type Pigment = "black" | "blue" | "liver" | "lilac";
 export type Pattern = "solid" | "sable" | "brindle" | "tan" | "tanBrindle";
 
-/** Shade of the red pigment; "dark" = a brindle that shows more dark than red.
+/** Shade of the red pigment. In brindles it also says how much dark there is: red and fawn brindles have thin
+ *  stripes, "medium" shows red and dark about equally and "dark" is mostly dark with thin red stripes.
  *  It has no single gene, so it never changes the odds. */
-export type Shade = "red" | "fawn" | "dark";
+export type Shade = "red" | "fawn" | "medium" | "dark";
 
 export type Parent = {
   color: string;                 // "" = not known

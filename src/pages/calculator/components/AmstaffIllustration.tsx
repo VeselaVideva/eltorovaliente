@@ -2,6 +2,7 @@ import { useId } from "react";
 
 import { Box } from "@mantine/core";
 
+import { BRINDLE_TEXTURES } from "../brindleTextures";
 import { LINE_COLOR, PIGMENT_COLORS, RED_COLORS, WHITE_COLOR } from "../illustrationColors";
 import { SHAPES } from "../illustrationShapes";
 import type { IllustrationProps } from "../types";
@@ -14,8 +15,10 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
   const { pigment, pattern, mask, white } = coat;
   const dark = PIGMENT_COLORS[pigment];
   const dilute = pigment === "blue" || pigment === "lilac";
-  // Without a chosen shade, draw what the usual name says: "Blue fawn", "Liver fawn", "Lilac fawn"
-  const reds = RED_COLORS[coat.tone ?? (pattern === "sable" && pigment !== "black" ? "fawn" : "red")];
+  // Without a chosen shade, draw what the usual name says: "Blue fawn" is fawn and "Blue brindle" mostly blue
+  const usualTone = pattern === "sable" ? "fawn" : pattern === "brindle" ? "dark" : "medium";
+  const tone = coat.tone ?? (pigment === "black" ? "medium" : usualTone);
+  const reds = RED_COLORS[tone];
   const red = pattern === "brindle"
     ? (dilute ? reds.dilutedBrindle : reds.brindle)
     : (dilute ? reds.diluted : reds.full);
@@ -24,13 +27,8 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
     : [SHAPES.coat];
   const hasTan = pattern === "tan" || pattern === "tanBrindle";
 
-  // A black brindle has the same stripes, but so wide that little red is left between them
-  const wide = coat.tone === "dark";
-  const stripes = (
-    // The pale stroke softens the edges of the stripes
-    <path d={SHAPES.stripes} transform="scale(0.5)" fill={dark.coat} fillRule="evenodd"
-      stroke={dark.coat} strokeOpacity={wide ? 0.9 : 0.35} strokeWidth={wide ? 13 : 6} />
-  );
+  const hasStripes = pattern === "brindle" || pattern === "tanBrindle";
+  const stripes = <rect {...CANVAS} fill={dark.coat} mask={`url(#${id}-stripes)`} />;
   const pigmented = (
     <>
       <rect {...CANVAS} fill={pattern === "solid" || hasTan ? dark.coat : red} />
@@ -57,6 +55,7 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
       sx={{ display: "block", width: "100%", height: "auto", opacity: faded ? 0.18 : 1 }}>
       <defs>
         <clipPath id={`${id}-body`}><path d={SHAPES.body} /></clipPath>
+        {hasStripes && <mask id={`${id}-stripes`}><image href={BRINDLE_TEXTURES[tone]} {...CANVAS} /></mask>}
         {hasTan && <clipPath id={`${id}-tan`}>{SHAPES.tan.map(d => <path key={d} d={d} />)}</clipPath>}
         {white !== "little" && (
           <clipPath id={`${id}-coat`}>{coatPaths.map(d => <path key={d} d={d} clipRule="evenodd" />)}</clipPath>
