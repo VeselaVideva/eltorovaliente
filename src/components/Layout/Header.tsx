@@ -6,11 +6,20 @@ import { ThemeToggle } from "./utils/ThemeSwitch";
 import type { HeaderLink, HeaderMiddleProps } from "../../types";
 
 const useStyles = createStyles((theme) => ({
+    // On phones the content starts higher, so that more of the first photo is seen
+    header: {
+        marginBottom: rem(120),
+
+        [theme.fn.smallerThan('sm')]: {
+            marginBottom: rem(48),
+        },
+    },
+
     inner: {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        height: rem(56),
+        height: '100%',
 
         [theme.fn.smallerThan('sm')]: {
             justifyContent: 'flex-start',
@@ -32,8 +41,19 @@ const useStyles = createStyles((theme) => ({
 
         [theme.fn.smallerThan('sm')]: {
             flex: 'none',
-            gap: theme.spacing.xs,
+            gap: rem(16),
             marginLeft: 'auto',
+        },
+
+        // The buttons look 28px large, but react to a finger on 44px
+        '& > button': {
+            position: 'relative',
+
+            '&::after': {
+                content: '""',
+                position: 'absolute',
+                inset: rem(-9), // measured from inside the border
+            },
         },
     },
 
@@ -96,7 +116,7 @@ export function HeaderMiddle({ links, menuLinks }: HeaderMiddleProps) {
     );
 
     return (
-        <Header height={56} mb={120}>
+        <Header height={{ base: 56, sm: 64 }} className={classes.header}>
             <Container className={classes.inner} size="xl">
                 <Group className={classes.links} spacing={5} noWrap>
                     { items }
