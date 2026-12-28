@@ -101,7 +101,7 @@ export function HeaderMiddle({ links, menuLinks }: HeaderMiddleProps) {
                 <Group className={classes.links} spacing={5} noWrap>
                     { items }
                 </Group>
-                <Text fz="xl" align="center" className="logo-title">
+                <Text component={Link} to="/" fz="xl" align="center" className="logo-title">
                     EL TORO VALIENTE
                 </Text>
                 <Group className={classes.social} position="right" noWrap>

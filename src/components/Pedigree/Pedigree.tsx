@@ -1,5 +1,4 @@
 import {
-    Anchor,
     Container,
     MediaQuery,
     px,
@@ -21,7 +20,6 @@ export function Pedigree() {
         <Container size="xl">
             <Text id="pedigree" fz="xl" align="center" className="section-title">
                 Pedigree
-                <Anchor href="#pedigree" aria-hidden="true"></Anchor>
             </Text>
             <Space h="xl" />
             <Space h="xl" />

@@ -1,4 +1,4 @@
-import { Anchor,Container, SimpleGrid, Text } from '@mantine/core';
+import { Container, SimpleGrid, Text } from '@mantine/core';
 
 import { HealthCard } from "./HealthCard";
 import { healthData } from "./healthData";
@@ -10,7 +10,6 @@ export function Health() {
         <Container size="xl">
             <Text id="health" fz="xl" align="center" className="section-title">
                 Health
-                <Anchor href="#health" aria-hidden="true"></Anchor>
             </Text>
             <SimpleGrid
                 mt={60}

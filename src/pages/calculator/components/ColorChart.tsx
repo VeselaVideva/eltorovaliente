@@ -63,7 +63,7 @@ export function ColorChart({ onExplore }: ColorChartProps) {
           </SimpleGrid>
         </Box>
       ))}
-      <Modal opened={!!selected} onClose={() => setSelected(null)} size="lg" centered
+      <Modal opened={!!selected} onClose={() => setSelected(null)} size="lg" centered closeButtonProps={{ "aria-label": "Close" }}
         title={selected && <Text fw={700}>{nameOf(selected)}</Text>}>
         {selected && pattern && pigment && (
           <Stack spacing="sm">

@@ -25,6 +25,8 @@ export type HealthCardProps = {
 
 export type TitleCardProps = {
     flag: string;
+    /** Country of the flag, for its description */
+    flagName: string;
     title: string;
     number: string;
     finished: boolean;

@@ -90,7 +90,7 @@ export function LitterCalculator({ onExplore }: LitterCalculatorProps) {
   };
 
   const save = async () => {
-    const dogs = (part: string) => [...(root.current?.querySelectorAll<SVGSVGElement>(`${part} svg[role=img]`) ?? [])];
+    const dogs = (part: string) => [...(root.current?.querySelectorAll<SVGSVGElement>(`${part} svg[data-dog]`) ?? [])];
     const parentDogs = dogs("[data-pdf=parents]");
     const puppyDogs = dogs("[data-pdf=puppies]");
     const { parents, tests } = litterPdfTexts(sire, dam);

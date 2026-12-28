@@ -1,4 +1,4 @@
-import { Anchor,Container, SimpleGrid, Text } from '@mantine/core';
+import { Container, SimpleGrid, Text } from '@mantine/core';
 
 import { TitleCard } from "./TitleCard";
 import { titlesData } from "./titlesData";
@@ -10,7 +10,6 @@ export function Titles() {
         <Container size="xl">
             <Text id="titles" fz="xl" align="center" className="section-title">
                 Titles
-                <Anchor href="#titles" aria-hidden="true"></Anchor>
             </Text>
             <SimpleGrid
                 mt={60}

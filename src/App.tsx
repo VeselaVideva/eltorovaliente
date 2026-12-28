@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { Anchor, Text } from "@mantine/core";
+import { Box } from "@mantine/core";
 import { Navigate, Route, Routes } from 'react-router';
 
 import { pages } from "./pages";
@@ -20,17 +20,18 @@ function App() {
 
     return (
         <div className="App">
-            <Text id="gototop">
-                <Anchor href="#gototop" aria-hidden="true"></Anchor>
-            </Text>
+            <Box id="gototop"/>
             <HeaderMiddle links={homeSections} menuLinks={menuLinks}/>
-            <Suspense>
-                <Routes>
-                    <Route path="/" element={<HomePage/>}/>
-                    {pages.map(({ path, Component }) => <Route key={path} path={path} element={<Component/>}/>)}
-                    <Route path="*" element={<Navigate to="/" replace/>}/>
-                </Routes>
-            </Suspense>
+            {/* The height keeps the footer from jumping down when the page has loaded */}
+            <Box component="main" mih="100vh">
+                <Suspense>
+                    <Routes>
+                        <Route path="/" element={<HomePage/>}/>
+                        {pages.map(({ path, Component }) => <Route key={path} path={path} element={<Component/>}/>)}
+                        <Route path="*" element={<Navigate to="/" replace/>}/>
+                    </Routes>
+                </Suspense>
+            </Box>
             <Footer/>
         </div>
     );

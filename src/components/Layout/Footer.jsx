@@ -38,7 +38,7 @@ export function Footer() {
     };
 
     return (
-        <div className={classes.footer}>
+        <footer className={classes.footer}>
             <Container className={classes.inner} size="xl">
                 <Text fz="lg" align="center" className="logo-title">
                     EL TORO VALIENTE
@@ -66,6 +66,6 @@ export function Footer() {
                     </ActionIcon>
                 </Group>
             </Container>
-        </div>
+        </footer>
     );
 }

@@ -1,4 +1,4 @@
-import { Accordion, Anchor, Container, SimpleGrid, Space, Text, ThemeIcon, Timeline } from '@mantine/core';
+import { Accordion, Container, SimpleGrid, Space, Text, ThemeIcon, Timeline } from '@mantine/core';
 import { IconTrophy } from '@tabler/icons-react';
 
 export function Shows() {
@@ -6,7 +6,6 @@ export function Shows() {
         <Container size="xl">
             <Text id="shows" fz="xl" align="center" className="section-title">
                 Shows
-                <Anchor href="#shows" aria-hidden="true"></Anchor>
             </Text>
             <Space h="xl" />
             <Space h="xl" />

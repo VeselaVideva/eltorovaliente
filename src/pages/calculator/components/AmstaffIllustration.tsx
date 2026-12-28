@@ -50,8 +50,15 @@ export function AmstaffIllustration({ coat, label, faded }: IllustrationProps) {
   );
 
   return (
-    <Box component="svg" viewBox="42 14 800 468" role="img" aria-label={label}
-      sx={{ display: "block", width: "100%", height: "auto", opacity: faded ? 0.18 : 1 }}>
+    <Box component="svg" viewBox="42 14 800 468" data-dog
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      sx={theme => ({
+        display: "block",
+        width: "100%",
+        height: "auto",
+        // The faded dog is black, so in dark mode it is turned white to stay visible
+        ...(faded && (theme.colorScheme === "dark" ? { opacity: 0.25, filter: "invert(1)" } : { opacity: 0.18 })),
+      })}>
       <defs>
         <clipPath id={`${id}-body`}><path d={SHAPES.body} /></clipPath>
         {hasStripes && <mask id={`${id}-stripes`}><image href={BRINDLE_TEXTURES[tone]} {...CANVAS} /></mask>}

@@ -23,13 +23,13 @@ export function CoatPicker({ title, value, onChange }: CoatPickerProps) {
     <>
       <Input.Wrapper label="Visible color" id={id}>
         <Input component="button" type="button" id={id} aria-haspopup="dialog"
-          aria-label={`${title}, visible color: ${selected || "not known"}`}
+          aria-label={`${title}, visible color: ${selected || "Choose from pictures"}`}
           rightSection={<IconSelector size="1rem" />} styles={{ rightSection: { pointerEvents: "none" }, input: { cursor: "pointer" } }}
           onClick={() => setOpened(true)}>
           {selected || "Choose from pictures"}
         </Input>
       </Input.Wrapper>
-      <Modal opened={opened} onClose={() => setOpened(false)} size="xl"
+      <Modal opened={opened} onClose={() => setOpened(false)} size="xl" closeButtonProps={{ "aria-label": "Close" }}
         title={<Text fw={700}>{title}: visible color</Text>}>
         <Stack spacing="lg">
           <Button variant="default" onClick={() => pick("", undefined)}>I don’t know the color</Button>

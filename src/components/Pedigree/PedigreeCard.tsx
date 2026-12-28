@@ -47,10 +47,10 @@ export function PedigreeCard({ dog: { name, details, photo }, height, compact }:
     return (
         <Skeleton className={classes.skeleton} height={height} radius="md" animate={false}>
             {photo && status !== 'failed' ? (
-                <Popover opened={opened} onChange={setOpened} position={besideCard ? 'right' : 'bottom'}
+                <Popover opened={opened} onChange={setOpened} withRoles={false} position={besideCard ? 'right' : 'bottom'}
                     withinPortal shadow="xl" radius="md" transitionProps={{ transition: 'fade', duration: 200 }}>
                     {/* A finger also "enters" and "leaves" a card, so only a real mouse opens it by hovering */}
-                    <UnstyledButton className="pedigree-name"
+                    <UnstyledButton className="pedigree-name" aria-haspopup="dialog" aria-expanded={opened}
                         onPointerEnter={(e) => e.pointerType === 'mouse' && setOpened(true)}
                         onPointerLeave={(e) => e.pointerType === 'mouse' && setOpened(false)}
                         onClick={() => setOpened(true)}
