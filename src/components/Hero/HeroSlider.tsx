@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { Carousel } from '@mantine/carousel';
 import { AspectRatio, Container, Image } from "@mantine/core";
 
-import { heroPhotos } from "./heroPhotos";
+import { heroPhotos, photoSources } from "./heroPhotos";
 
 const PHOTO_RATIO = 6000 / 3300;
 
 export function HeroSlider() {
-    // The photos are large, so at first only the first one is downloaded
+    // At first only the first photo is downloaded
     const [wanted, setWanted] = useState([0]);
     /** Downloads a photo and the ones before and after it, so that they are ready for the next click or swipe. */
     const wantAround = (index: number) => {
@@ -36,11 +36,11 @@ export function HeroSlider() {
                 onPointerEnter={() => wantAround(0)}
                 onFocus={() => wantAround(0)}
             >
-                {heroPhotos.map(({ src, alt }, index) => (
-                    <Carousel.Slide key={src}>
+                {heroPhotos.map(({ name, alt }, index) => (
+                    <Carousel.Slide key={name}>
                         {/* The fixed shape keeps the page from jumping when the photo appears */}
                         <AspectRatio ratio={PHOTO_RATIO}>
-                            {wanted.includes(index) && <Image src={src} alt={alt}/>}
+                            {wanted.includes(index) && <Image alt={alt} imageProps={photoSources(name)}/>}
                         </AspectRatio>
                     </Carousel.Slide>
                 ))}
