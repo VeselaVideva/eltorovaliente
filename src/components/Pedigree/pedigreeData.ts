@@ -38,6 +38,6 @@ export const generations: PedigreeDog[][] = [
         { name: 'White Head Long Step', details: ['JR 75805 AST'] },
         { name: 'Ko Bo\'s Europa', details: ['MET 9125/06'] },
         { name: 'John Bull Fekete Domino', details: ['MET 9330/06'] },
-        { name: 'Karballido Staffs Honey Moon', details: ['LOE ...'] },
+        { name: 'Karballido Staffs Honey Moon', details: ['LOE 1570621 (LOP 359103)'] },
     ],
 ];

@@ -1,0 +1,6 @@
+# Makes the server compress the code of the site. The brindle textures are already compressed.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/css text/javascript application/javascript application/x-javascript
+  </IfModule>
+</IfModule>

@@ -1,4 +1,4 @@
-import { IconBone, IconDental, IconDna, IconEyeCheck, IconHeartbeat,IconPalette, IconPaw, IconReportMedical } from '@tabler/icons-react';
+import { IconBone, IconDental, IconDna, IconEyeCheck, IconHeartbeat, IconPalette, IconPaw, IconReportMedical } from '@tabler/icons-react';
 
 export const healthData = [
     {
@@ -20,28 +20,28 @@ export const healthData = [
         color: 'green',
         title: 'Hip Dysplasia - HD',
         description:
-            ['Result: HD B/B', 'OFA: pending registration...'],
+            ['Result: HD B/B'],
     },
     {
         icon: IconBone,
         color: 'green',
         title: 'Elbow Dysplasia - ED',
         description:
-            ['Result: ED 0/0', 'OFA: pending registration...'],
+            ['Result: ED 0/0'],
     },
     {
         icon: IconBone,
         color: 'green',
         title: 'Osteochondritis Dissecans - OCD',
         description:
-            ['OCD Shoulder Free', 'OFA: pending registration...'],
+            ['OCD Shoulder Free'],
     },
     {
         icon: IconBone,
         color: 'green',
         title: 'Patellar Luxation - PL',
         description:
-            ['PL N/N', 'OFA: pending registration...'],
+            ['PL N/N'],
     },
     {
         icon: IconHeartbeat,
@@ -52,10 +52,10 @@ export const healthData = [
     },
     {
         icon: IconReportMedical,
-        color: 'gray',
+        color: 'green',
         title: 'Autoimmune Thyroiditis',
         description:
-            ['Result: pending testing...', 'OFA: pending registration...'],
+            ['Result: Normal (07.02.2024)', 'Laboklin 2402-R-15486'],
     },
     {
         icon: IconReportMedical,
@@ -104,7 +104,7 @@ export const healthData = [
         color: 'green',
         title: 'Robinow-like-syndrome (DVL2, Screw tail)',
         description:
-            ['Autosomal recessive', 'DVL2 Clear (wt/wt)', 'OFA: pending registration...'],
+            ['Autosomal recessive', 'DVL2 Clear (wt/wt)'],
     },
     {
         icon: IconReportMedical,

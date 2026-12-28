@@ -6,5 +6,7 @@ deployment:
     - /bin/cp -r build/calculator $DEPLOYPATH
     - /bin/cp build/favicon.ico $DEPLOYPATH
     - /bin/cp build/manifest.json $DEPLOYPATH
+    - /bin/cp build/robots.txt $DEPLOYPATH
+    - /bin/cp build/sitemap.xml $DEPLOYPATH
     - /bin/cp -r build/images $DEPLOYPATH
     - /bin/cp -r build/static $DEPLOYPATH
