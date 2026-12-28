@@ -1,5 +1,12 @@
 import type { PedigreeDog } from '../../types';
 
+export const elToro = {
+    name: 'Karballido Staffs El Toro Valiente',
+    details: 'LOE 2581750, born 18.02.2021',
+};
+
+export const GENERATION_LABELS = ['1st generation', '2nd generation', '3rd generation', '4th generation'];
+
 /** One list for each generation, starting with the parents. Father first, then mother. */
 export const generations: PedigreeDog[][] = [
     [
@@ -23,12 +30,12 @@ export const generations: PedigreeDog[][] = [
         { name: 'Karballido Staffs Quite Easy', details: ['LOE 1914498'], photo: 'https://www.pedigreedatabase.com/pictures/1962459-1034320.jpg' },
     ],
     [
-        { name: 'Builder\'s Best Heavenly Rider Long Step', details: ['JR 77655 AST'] },
+        { name: 'Builder\'s Best Heavenly Rider Long Step', details: ['JR 77655 AST'], photo: 'https://www.pedigreedatabase.com/pictures/818553-43733.jpg' },
         { name: 'Bloody Merry Of Nimiloxus', details: ['ROI 08/90522 - JR 77090 AST'] },
         { name: 'Paton King Of Ring\'s', details: ['JR 78747 AST'] },
         { name: 'Golden Heart Long Step', details: ['JR 78505 AST'] },
         { name: 'Lari Long Step', details: ['JR 75834 AST'] },
-        { name: 'Cool Wind Kennel Tara', details: ['JR 754284 AST'] },
+        { name: 'Cool Wind Kennel Tara', details: ['JR 75428 AST'] },
         { name: 'Picasso Of Eagle Blend', details: ['JR 75112 AST'] },
         { name: 'Srcky\'s Shady Lady', details: ['JR ... AST'] },
         { name: 'Alpine\'s Rio Grande', details: ['AKC RN 15899501'] },

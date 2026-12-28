@@ -4,6 +4,7 @@ deployment:
     - export DEPLOYPATH=/home/petsjd8z/eltorovaliente.com/
     - /bin/cp build/index.html $DEPLOYPATH
     - /bin/cp -r build/calculator $DEPLOYPATH
+    - /bin/cp -r build/pedigree $DEPLOYPATH
     - /bin/cp build/favicon.ico $DEPLOYPATH
     - /bin/cp build/manifest.json $DEPLOYPATH
     - /bin/cp build/robots.txt $DEPLOYPATH

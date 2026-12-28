@@ -3,6 +3,8 @@ import type { ComponentType, FC, ReactNode } from 'react';
 export type Page = {
     path: string;
     label: string;
+    /** Pages about the dog are always visible in the header, tools are in the quick menu */
+    kind: 'dog' | 'tool';
     Component: ComponentType;
 };
 
@@ -44,6 +46,41 @@ export type PedigreeCardProps = {
     height: number;
     /** Smaller text for the oldest generation */
     compact: boolean;
+    parent: 'sire' | 'dam';
+    /** The dog is on both sides of the pedigree, so its card gets a colored frame */
+    linebred: boolean;
+    /** The sex chromosome that the male could have got from this dog */
+    chromosome?: SexChromosome;
+};
+
+export type SexChromosome = 'x' | 'y';
+
+export type ParentIconProps = {
+    parent: PedigreeCardProps['parent'];
+};
+
+export type ChromosomeDog = {
+    name: string;
+    /** Place in its generation. The same dog can have several places, and not all of them are in the line */
+    position: number;
+    parent: PedigreeCardProps['parent'];
+    /** Average part of the chromosome that came from this dog, from 0 to 1 */
+    share?: number;
+};
+
+export type ChromosomeCardProps = {
+    chromosome: SexChromosome;
+    title: string;
+    text: string;
+    /** One list of dogs for each generation, starting with the parents */
+    line: ChromosomeDog[][];
+};
+
+export type Linebreeding = {
+    name: string;
+    /** Generations in which the dog appears on each side, counted from the parents */
+    sireSide: number[];
+    damSide: number[];
 };
 
 export type PageMeta = {

@@ -10,9 +10,13 @@ import { Footer } from "./components/Layout/Footer";
 import { HeaderMiddle } from "./components/Layout/Header";
 import { usePageMeta } from "./hooks/usePageMeta";
 import { useScrollOnNavigation } from "./hooks/useScrollOnNavigation";
+import type { Page } from "./types";
 import './App.css';
 
-const menuLinks = pages.map(({ path, label }) => ({ link: path, label }));
+const linksTo = (kind: Page['kind']) =>
+    pages.filter((page) => page.kind === kind).map(({ path, label }) => ({ link: path, label }));
+const headerLinks = [...linksTo('dog'), ...homeSections];
+const menuLinks = linksTo('tool');
 
 function App() {
     useScrollOnNavigation();
@@ -21,7 +25,7 @@ function App() {
     return (
         <div className="App">
             <Box id="gototop"/>
-            <HeaderMiddle links={homeSections} menuLinks={menuLinks}/>
+            <HeaderMiddle links={headerLinks} menuLinks={menuLinks}/>
             {/* The height keeps the footer from jumping down when the page has loaded */}
             <Box component="main" mih="100vh">
                 <Suspense>
