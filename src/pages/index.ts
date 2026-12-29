@@ -7,5 +7,6 @@ import type { Page } from '../types';
 // and its code is only downloaded when someone opens it.
 export const pages: Page[] = [
     { path: '/pedigree', label: 'Pedigree', kind: 'dog', Component: lazy(() => import('./pedigree/PedigreePage')) },
+    { path: '/shows', label: 'Shows', kind: 'dog', Component: lazy(() => import('./shows/ShowsPage')) },
     { path: '/calculator', label: 'Calculator', kind: 'tool', Component: lazy(() => import('./calculator/CalculatorPage')) },
 ];

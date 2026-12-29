@@ -2,7 +2,6 @@ import { Health } from "../../components/Health/Health";
 import { HeroSlider } from "../../components/Hero/HeroSlider";
 import { Amstaff } from "../../components/Layout/Amstaff";
 import { SectionDivider } from "../../components/Layout/utils/SectionDivider";
-import { Shows } from "../../components/Shows/Shows";
 import { Titles } from "../../components/Titles/Titles";
 
 export default function HomePage() {
@@ -12,8 +11,6 @@ export default function HomePage() {
             <HeroSlider/>
             <SectionDivider/>
             <Health/>
-            <SectionDivider/>
-            <Shows/>
             <SectionDivider/>
             <Titles/>
         </>

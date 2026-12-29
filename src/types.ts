@@ -83,6 +83,38 @@ export type Linebreeding = {
     damSide: number[];
 };
 
+export type Show = {
+    /** Day.month.year, for example 16.10.2021 */
+    date: string;
+    name: string;
+    city: string;
+    country: string;
+    dogClass: string;
+    /** The grade and the place in the class, for example "Excellent 1" */
+    grade: string;
+    awards: string[];
+    judge: string;
+    /** Shown also in "Best results" */
+    best?: boolean;
+};
+
+export type ShowsTimelineProps = {
+    shows: Show[];
+};
+
+export type PlaceIconProps = {
+    grade: Show['grade'];
+};
+
+export type AwardBadgeProps = {
+    award: string;
+};
+
+export type Abbreviation = {
+    short: string;
+    meaning: string;
+};
+
 export type PageMeta = {
     title: string;
     description: string;

@@ -15,7 +15,10 @@ import './App.css';
 
 const linksTo = (kind: Page['kind']) =>
     pages.filter((page) => page.kind === kind).map(({ path, label }) => ({ link: path, label }));
-const headerLinks = [...linksTo('dog'), ...homeSections];
+// Pages and home page sections together, in this order
+const HEADER_ORDER = ['Pedigree', 'Health', 'Shows', 'Titles'];
+const headerLinks = [...linksTo('dog'), ...homeSections]
+    .sort((a, b) => HEADER_ORDER.indexOf(a.label) - HEADER_ORDER.indexOf(b.label));
 const menuLinks = linksTo('tool');
 
 function App() {
