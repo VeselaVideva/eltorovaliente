@@ -5,7 +5,7 @@ import type { Abbreviation, Show } from '../../types';
  *  `best: true` also puts the show in "Best results". */
 export const shows: Show[] = [
     // 2021
-    { date: '16.10.2021', name: 'CAC The DOG Show', city: 'Parvomay', country: 'Bulgaria', dogClass: 'Puppy', grade: 'Very Promising', awards: ['Puppy BOB', 'R.BIS Puppy'], judge: 'George Trevor Hiscock (South Africa)', best: true },
+    { date: '16.10.2021', name: 'CAC The DOG Show', city: 'Parvomay', country: 'Bulgaria', dogClass: 'Puppy', grade: 'Very Promising', awards: ['Puppy BOB', 'R.BIS Puppy'], judge: 'George Trevor Hiscock (South Africa)' },
     { date: '17.10.2021', name: 'CAC The DOG Show', city: 'Parvomay', country: 'Bulgaria', dogClass: 'Puppy', grade: 'Very Promising', awards: ['Puppy BOB', 'BIS Puppy 4'], judge: 'Peter Kujumdjiev (Bulgaria)' },
 
     // 2022
